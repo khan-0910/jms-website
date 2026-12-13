@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import Arrow from '../../components/Arrow.astro';
+import products from '../../data/products.json';
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const img = (u: string) => u.replace('https://jmsgroup.jp/wp-content/uploads', '/images');
+const total = p.brands_by_country.reduce((n, c) => n + c.brands.length, 0);
+const origins = p.brands_by_country.map((c) => c.country).join(', ');
+const name = p.title.replace(/\b\w+/g, (w) => (w.length > 3 && w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w));
+const flag: Record<string, string> = { Japan: 'japan-flag-icon.png', Korea: 'korea-flag-icon.png', China: 'china-flag-icon.png', Europe: 'europe-flag-icon.png' };
+const related =products.filter((x) => x.slug !== p.slug && x.category.some((c) => c !== 'Uncategorized' && p.category.includes(c))).slice(0, 4);
+---
+<Base title={`${name} spare parts`} description={`${name} spare parts and equipment from ${total} brands across ${origins}. Request a quote from JMS Group.`}>
+  <Banner title={p.title} crumb="Products" image="/theme/AboutBanImg.jpg" />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="eyebrow" data-reveal>OEM &amp; genuine spares</div>
+        <h2 class="sec-title" data-split="words">Brands we <span class="red">supply</span></h2>
+        <p class="lead" data-reveal>{total} brands across {origins}. Send us the maker, model and part numbers and we reply with availability and pricing.</p>
+        {p.brands_by_country.map((c) => (
+          <div class="brand-block" data-reveal><h3>{flag[c.country] && <img src={`/theme/${flag[c.country]}`} alt="" />}{c.country}</h3><ul class="pill-list">{c.brands.map((b) => <li>{b}</li>)}</ul></div>
+        ))}
+        <p style="margin-top:28px" data-reveal><a class="btn red" href={`/enquire/?product=${encodeURIComponent(p.title)}`}>Request a quote <Arrow /></a></p>
+      </div>
+      <div class="prod-pic" data-img-reveal><img src={img(p.image)} alt={p.title} /></div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section soft"><div class="wrap"><h2 class="sec-title" data-split="words">Related <span class="red">equipment</span></h2>
+      <div class="cards" style="margin-top:28px">{related.map((r) => <a class="card" href={`/product/${r.slug}/`} data-reveal><div class="ph"><img src={img(r.image)} alt={r.title} loading="lazy" /><span class="tag">Show more</span></div><div class="body"><div class="lbl">Product name</div><h3>{r.title}</h3></div></a>)}</div>
+    </div></section>
+  )}
+</Base>

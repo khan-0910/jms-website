@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Arrow from '../components/Arrow.astro';
+import { stats, certificates } from '../data/site';
+---
+<Base title="About Us" description="JMS, Japan Marine Group, is an ISO 9001:2015 certified international supplier and exporter of ship equipment and OEM spare parts, with 25+ years of marine experience.">
+  <Banner title="Your Maritime Solution" red="Experts" crumb="About us" image="/theme/AboutNewBanImg.jpg" finder />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="img-frame" data-img-reveal><img src="/images/2023/05/about-top-img-1.jpg" alt="JMS engineer servicing marine equipment" loading="lazy" /></div>
+      <div>
+        <h2 class="sec-title" data-split="words">Reliable international <span class="red">supplier</span></h2>
+        <div class="eyebrow" data-reveal style="color:var(--navy)">Of OEM spare parts</div>
+        <p class="lead" data-reveal><b>JMS, Japan Marine Group</b>, is an ISO 9001:2015 certified international supplier and exporter of ship equipment and spare parts.</p>
+        <p data-reveal>As a customer-centric company we are committed to uncompromised quality and client satisfaction. We sell Japanese, Korean, Chinese and European spare parts across the world, with dedicated offices in Japan, Singapore, Türkiye, Greece, the UAE and India.</p>
+        <p data-reveal>Managed by professionals from the marine industry with over 25 years of technical experience and sourcing knowledge, JMS delivers value for money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="wrap"><div class="stats">
+      {stats.map((s) => <div class="stat" data-reveal><b data-count>{s.value}</b><span set:html={s.label.replace(' ', '<br />')} /></div>)}
+    </div></div>
+  </section>
+
+  <section class="vm">
+    <div class="v">
+      <h2 data-split="words">Vision</h2>
+      <p data-reveal>To widen access to high-quality spares at competitive prices, with highly qualified people positioned strategically across the globe to deliver on our promise.</p>
+      <h2 data-split="words">Mission</h2>
+      <p data-reveal>To establish long-term, strong business relationships by providing high-quality ship spare parts through a disciplined workflow and unbeatable customer service.</p>
+    </div>
+    <div class="n">
+      <div class="vert" data-reveal>Our promise</div>
+      <h2 data-split="words">Nautical excellence <span class="red">delivered</span></h2>
+      <p data-reveal>We are a trusted name in the marine industry and deal in Japanese, Korean, Chinese and European spare parts.</p>
+      <p data-reveal>Our technically trained and competitive workforce strives not only to meet but to exceed customers' expectations. We are one of the most reliable suppliers, serving customers worldwide for years.</p>
+      <div data-reveal style="margin-top:28px"><a class="btn" href="/products/">Our products <Arrow /></a></div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2 class="sec-title" data-split="words">Certifi<span class="red">cations</span></h2>
+      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" loading="lazy" data-reveal />)}</div>
+    </div>
+  </section>
+</Base>

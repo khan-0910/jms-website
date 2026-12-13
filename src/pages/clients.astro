@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import { certificates } from '../data/site';
+import raw from '../data/clients.txt?raw';
+const logos = raw.trim().split('\n');
+---
+<Base title="Clients" description="JMS Group supplies marine spare parts to shipowners, managers and operators worldwide. See some of the clients we work with.">
+  <Banner title="Our Valuable" red="Clients" crumb="Clients" image="/theme/ClientsBanImg.jpg" />
+  <section class="section">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:40px">
+        <h2 class="sec-title" data-split="words">Trusted across the <span class="red">industry</span></h2>
+        <p class="lead" data-reveal>Strong relationships across the marine industry, built on procurement expertise, reliable distribution and customer satisfaction.</p>
+      </div>
+      <div class="logo-grid">{logos.map((l) => <div data-reveal><img src={l} alt="Client logo" loading="lazy" /></div>)}</div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <h2 class="sec-title" data-split="words">Certifi<span class="red">cations</span></h2>
+      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" loading="lazy" data-reveal />)}</div>
+    </div>
+  </section>
+</Base>

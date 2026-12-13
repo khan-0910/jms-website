@@ -1,0 +1,22 @@
+---
+// Inner-page banner, matching the live site's sea/ship banners with breadcrumb and product search strip.
+interface Props { title: string; red?: string; crumb: string; image: string; finder?: boolean }
+const { title, red, crumb, image, finder = false } = Astro.props;
+const countries = ['Japan', 'Korea', 'China', 'Europe'];
+---
+<section class="banner">
+  <img class="bgimg" src={image} alt="" fetchpriority="high" />
+  <div class="wrap">
+    <h1 data-split="words">{title}{red && <> <span class="red">{red}</span></>}</h1>
+    <div class="crumbs" data-reveal><a href="/">Home</a><i></i><span>{crumb}</span></div>
+  </div>
+</section>
+{finder && (
+  <div class="finder wrap">
+    <form action="/products/" method="get" role="search" data-reveal>
+      <label>Products<input name="q" placeholder="Ex: Pumps, Air Compressor, Etc" /></label>
+      <label>Country<select name="country"><option value="">Select country</option>{countries.map((c) => <option>{c}</option>)}</select></label>
+      <button type="submit">SEARCH</button>
+    </form>
+  </div>
+)}

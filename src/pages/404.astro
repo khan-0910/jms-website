@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Arrow from '../components/Arrow.astro';
+---
+<Base title="Page not found" description="The page you were looking for could not be found.">
+  <Banner title="Lost at" red="sea" crumb="Page not found" image="/theme/ContactBanImgBg.jpg" />
+  <section class="section">
+    <div class="wrap">
+      <p class="lead">The page may have moved. Try the product catalogue or send us an enquiry.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn navy" href="/products/">Products <Arrow /></a><a class="btn red" href="/enquire/">Enquire now <Arrow /></a></div>
+    </div>
+  </section>
+</Base>

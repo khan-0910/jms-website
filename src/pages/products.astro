@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import products from '../data/products.json';
+const img = (u: string) => u.replace('https://jmsgroup.jp/wp-content/uploads', '/images');
+const countries: [string, string][] = [['Japan', 'japan'], ['Korea', 'korea'], ['China', 'china'], ['Europe', 'europe']];
+const list = [...products].sort((a, b) => a.title.localeCompare(b.title));
+---
+<Base title="Products" description="Browse 44 marine equipment and spare-parts lines — engines, turbochargers, pumps, purifiers, navigation and more — from Japanese, Korean, Chinese and European brands.">
+  <Banner title="Exploring the Range of Marine" red="Products" crumb="Products" image="/theme/AboutBanImg.jpg" />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:40px">
+        <h2 class="sec-title" data-split="words">The world of marine <span class="red">excellence</span></h2>
+        <p class="lead" data-reveal>At JMS, we provide top-notch solutions for all your marine machinery needs, ensuring compliance with global regulatory standards for various types of ships and maritime equipment.</p>
+      </div>
+      <input class="search" type="search" placeholder="Search equipment or brand…" aria-label="Search products" />
+      <div class="filters" role="group" aria-label="Filter by brand origin">
+        <button aria-pressed="true" data-country="">All</button>
+        {countries.map(([c, f]) => <button aria-pressed="false" data-country={c}><img src={`/theme/${f}-flag-icon.png`} alt="" />{c}</button>)}
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="cards" id="grid">
+        {list.map((p) => (
+          <a class="card" href={`/product/${p.slug}/`}
+             data-countries={p.brands_by_country.map((c) => c.country).join('|')}
+             data-text={(p.title + ' ' + p.brands_by_country.flatMap((c) => c.brands).join(' ')).toLowerCase()}>
+            <div class="ph"><img src={img(p.image)} alt={p.title} loading="lazy" /><span class="tag">Show more</span></div>
+            <div class="body">
+              <div class="lbl">Product name</div>
+              <h3>{p.title}</h3>
+              <div class="lbl">Brand names</div>
+              <div class="meta">{p.brands_by_country.flatMap((c) => c.brands).slice(0, 4).join(', ')}{p.brands_by_country.flatMap((c) => c.brands).length > 4 ? '…' : ''}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p id="empty" hidden>No products match. <a href="/enquire/">Ask us anyway</a> — we source beyond this list.</p>
+    </div>
+  </section>
+  <script>
+    import gsap from 'gsap';
+    const params = new URLSearchParams(location.search);
+    const legacy: Record<string, string> = { '182': 'Japan', '183': 'Europe', '184': 'Korea', '185': 'China' };
+    let country = legacy[params.get('country') || ''] || params.get('country') || '';
+    const search = document.querySelector<HTMLInputElement>('.search')!;
+    let q = (params.get('q') || '').trim().toLowerCase();
+    search.value = params.get('q') || '';
+    const cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const apply = (animate = true) => {
+      const shown: HTMLElement[] = [];
+      for (const c of cards) {
+        const ok = (!country || c.dataset.countries!.split('|').includes(country)) && (!q || c.dataset.text!.includes(q));
+        c.hidden = !ok; if (ok) shown.push(c);
+      }
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.country === country)));
+      document.getElementById('empty')!.hidden = shown.length > 0;
+      document.getElementById('count')!.textContent = `${shown.length} product line${shown.length === 1 ? '' : 's'}`;
+      if (animate && !reduce) gsap.fromTo(shown.slice(0, 12), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.03, ease: 'power3.out', overwrite: true, clearProps: 'all' });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { country = b.dataset.country || ''; apply(); }));
+    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); apply(false); });
+    apply(false);
+  </script>
+</Base>

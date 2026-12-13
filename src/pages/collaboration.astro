@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Arrow from '../components/Arrow.astro';
+import { maemRange, ozataServices, certificates } from '../data/site';
+---
+<Base title="Collaboration" description="JMS Group partners with MAEM as a distributor and with Ozata Shipyard for ship repair services in Greece, Italy and Singapore.">
+  <Banner title="Partnering for" red="Ship Repairs" crumb="Collaboration" image="/theme/CollaboraBanImgBg.jpg" />
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow" data-reveal>Distributor partnership</div>
+        <h2 class="sec-title" data-split="words">JMS <span class="red">×</span> MAEM</h2>
+        <p class="lead" data-reveal>JMS Group has entered a business partnership with MAEM as a distributor, reselling MAEM's products and solutions with trusted local support.</p>
+        <p data-reveal><b style="color:var(--ink)">Alternative spare parts for:</b></p>
+        <ul class="pill-list" data-reveal>{maemRange.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="img-frame" data-img-reveal><img src="/images/2026/03/co-intro-img.png" alt="MAEM products" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="section dark" style="background:var(--navy) url('/theme/servicesbgimg.jpg') center/cover">
+    <div class="wrap split">
+      <div class="img-frame" data-img-reveal><img src="/images/2023/05/collaboration-introimg.jpg" alt="Ship repair at Ozata Shipyard" loading="lazy" /></div>
+      <div>
+        <div class="eyebrow" data-reveal>Our path</div>
+        <h2 class="sec-title" data-split="words">JMS – Ozata <span class="red">collaboration</span></h2>
+        <img src="/images/2023/10/ozata-logo-big.png" alt="Ozata Shipyard" style="height:56px;width:auto;margin-bottom:16px;background:#fff;padding:8px 12px;border-radius:6px" loading="lazy" data-reveal />
+        <p class="lead" data-reveal>JMS Group collaborates with Ozata Shipyard, a renowned ship repair specialist serving customers globally.</p>
+        <p data-reveal>Authorised to act on behalf of the shipyard, we offer a comprehensive range of commercial services in Greece, Italy and Singapore — from expert repairs to efficient maintenance.</p>
+        <div data-reveal style="margin-top:24px"><a class="btn" href="/enquire/?product=Ship%20repair">Ask about repairs <Arrow /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title" data-split="words"><span class="red">Services</span></h2>
+      <ul class="check-list" style="margin-top:28px">{ozataServices.map((s) => <li data-reveal>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2 class="sec-title" data-split="words">Certifi<span class="red">cations</span></h2>
+      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" loading="lazy" data-reveal />)}</div>
+    </div>
+  </section>
+</Base>

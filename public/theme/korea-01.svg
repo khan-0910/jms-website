@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.3.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 150 150" style="enable-background:new 0 0 150 150;" xml:space="preserve">
+<style type="text/css">
+	.st0{clip-path:url(#SVGID_2_);}
+	.st1{fill:#FFFFFF;}
+	.st2{fill:#EF3340;}
+	.st3{fill:#10069F;}
+</style>
+<g>
+	<defs>
+		<circle id="SVGID_1_" cx="75" cy="75" r="60"/>
+	</defs>
+	<clipPath id="SVGID_2_">
+		<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+	</clipPath>
+	<g class="st0">
+		<g>
+			<path class="st1" d="M2.7,26.8h144.6v96.4H2.7V26.8z"/>
+		</g>
+		<g transform="rotate(-56.3099325)">
+			<g id="b2">
+				<g id="b">
+					<path d="M-32.9,51.8l24.1,0v4h-24.1V51.8z M-32.9,57.8h24.1v4l-24.1,0V57.8z M-32.9,63.8h24.1v4h-24.1V63.8z"/>
+				</g>
+				<g>
+					<g id="b_1_">
+						<path d="M-32.9,140.2h24.1v4h-24.1V140.2z M-32.9,146.2h24.1v4h-24.1V146.2z M-32.9,152.2h24.1v4h-24.1V152.2z"/>
+					</g>
+				</g>
+			</g>
+			<g>
+				<path d="M-20.8,138.2v20.1"/>
+				
+					<rect x="-21.8" y="138.2" transform="matrix(0.5547 -0.8321 0.8321 0.5547 -132.5663 48.6823)" class="st1" width="2" height="20.1"/>
+			</g>
+			<g>
+				<path class="st2" d="M-20.8,79.9c13.3,0,24.1,10.8,24.1,24.1c0,13.3-10.8,24.1-24.1,24.1L-20.8,79.9z"/>
+			</g>
+			<g>
+				<path class="st3" d="M-20.8,79.9c-13.3,0-24.1,10.8-24.1,24.1c0,13.3,10.8,24.1,24.1,24.1c6.7,0,12.1-5.4,12.1-12.1
+					S-14.1,104-20.8,104L-20.8,79.9z"/>
+			</g>
+			<g>
+				<circle class="st2" cx="-20.8" cy="92" r="12.1"/>
+			</g>
+		</g>
+		<g transform="rotate(-123.6900675)">
+			<g>
+				<g id="b2_1_">
+					<g id="b_2_">
+						<path d="M-116.1-31.4l24.1,0v4h-24.1V-31.4z M-116.1-25.4l24.1,0v4l-24.1,0V-25.4z M-116.1-19.4l24.1,0v4l-24.1,0V-19.4z"/>
+					</g>
+					<g>
+						<g id="b_3_">
+							<path d="M-116.1,57l24.1,0v4l-24.1,0V57z M-116.1,63H-92v4h-24.1V63z M-116.1,69H-92v4h-24.1V69z"/>
+						</g>
+					</g>
+				</g>
+			</g>
+			<g>
+				<path d="M-104-26.4v6 M-104,54.9l0,7 M-104,68v6"/>
+				<path class="st1" d="M-105-26.4h2v6h-2V-26.4z M-105,54.9h2l0,7h-2L-105,54.9z M-105,68h2l0,6h-2L-105,68z"/>
+			</g>
+		</g>
+	</g>
+</g>
+</svg>

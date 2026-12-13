@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { stats } from '../data/site';
+
+// Product wheel — same names and images as the live home page, linked to the product pages.
+const P = (name: string, slug: string, img: string) => ({ name, slug, img: `/images/2023/05/${img}.jpg` });
+const left = [
+  P('Main Engine', 'main-engine', 'MAIN-ENGINE-1'), P('Auxiliary Engine', 'auxiliary-engine-shaft-generator', 'generator'),
+  P('Navigation Equipments', 'complete-navigation', 'navication-complete'), P('Turbochargers', 'turbo-chargers', 'turbocharger'),
+  P('Compressor', 'compressor', 'air-compressor'), P('Fire Detection System', 'fire-detection-system-sprinkler-system', 'fire-alarm-system-1'),
+  P('Electric Motor', 'electric-motor', 'electric-motor'), P('Air Starter', 'air-starter-motor', 'air-starter'),
+  P('Purifiers', 'purifiers', 'PURIFIER'), P('Pumps', 'pumps', 'pump'), P('Filters', 'filters', 'filters'),
+  P('Sewage Treatment Plant (STP)', 'stp', 'STP'), P('Oily Water Separator (OWS)', 'ows', 'OWS1'),
+  P('Fresh Water Generator (FWG)', 'fwg', 'fresh-water-generator-1'), P('Heat Exchanger', 'heat-exchanger', 'heat-exchanger'),
+  P('Hatch Cover', 'hatch-cover', 'hatch-cover'),
+];
+const right = [
+  P('Anchor and Chains', 'anchors-chains', 'Anchor'), P('Cranes', 'cranes', 'deck-crane'), P('Hydraulic Pumps', 'hydraulic-pump-motor', 'hydraulic-pump'),
+  P('Window Wipers & Motors', 'window-wiper-and-motors', 'window-wiper'), P('Valves / Pressure Control Valves', 'valves-pressure-control-valves', 'pressure-control-valve'),
+  P('Galley Equipment', 'galley-equipments', 'galley'), P('MGPS/ICCP', 'mgps-iccp', 'propeller-shaft3'), P('Boilers', 'boilers', 'boiler1'),
+  P('Incinerator', 'incinerator', 'incinerator'), P('Life Boat', 'life-boat', 'lifeboat'), P('Inert Gas System (IGS)', 'igs', 'IGS'),
+  P('OMD', 'omd', 'OMD'), P('Flow Meter', 'viscosity-controller-flowmeter', 'visco'), P('Ballast Water Treatment Systems', 'bwts', 'BWTS'),
+  P('Steering Gear / Rudder Stock', 'steering-gear-rudder-stock', 'steering-gear'), P('Blowers & Fan', 'blowers-fan', 'fans-blower'),
+];
+const all = [...left, ...right];
+
+// Hero: the opening statement, then three framed panels — same order, colours and copy as the live site.
+const cards = [
+  { theme: 'white', kicker: 'In the domain of services', title: 'Our network is', red: 'seamless', img: '/images/2023/09/JmbBanImgOne.jpg',
+    text: "By docking both the marine and industrial industries, we deliver top-tier maritime spares to customers worldwide. Partnered with leading experts, we are the one-stop shop for customers' purchase needs for Japan, Korea, China and European spare parts.",
+    cta: { label: 'Dive in', href: '/about-us/' } },
+  { theme: 'red', kicker: 'In the realm of products', title: 'Ethical practice is our', red: 'way of life', img: '/images/2023/09/JmbBanImgTwo.jpg',
+    text: 'Being the epitome of reliability: a dependable supply chain network, hassle-free transactions with partnered banks, choice of port delivery, and expert installations and services offer matchless performance and endurance on the waves.',
+    cta: { label: 'Products', href: '/products/' } },
+  { theme: 'navy', kicker: 'In the chains of collaborations', title: 'Reliability', red: 'propels us', img: '/images/2023/09/JmbBanImgThree.jpg',
+    text: 'Collaborating with Ozata Shipyard, we stand as a beacon of expertise in repairs and maintenance. Our partnership covers Greece, Italy and Singapore, offering comprehensive, high-quality solutions for your vessel repair needs.',
+    cta: { label: 'Our collaboration', href: '/collaboration/' } },
+];
+const total = cards.length + 1;
+const flags = [['Japan', 'japan'], ['Korea', 'korea'], ['China', 'china'], ['Europe', 'europe']];
+const phrase = 'Navigating beyond storms';
+---
+<Base title="Home" overDark description="JMS Group supplies OEM marine spare parts and ship equipment from Japanese, Korean, Chinese and European manufacturers, with offices across Asia, the Middle East and Europe.">
+  <section class="hero" aria-label="Introduction">
+    <div class="slide s0">
+      <div class="txt">
+        <span class="kicker">When it comes to the Sea</span>
+        <h1 data-split="chars">Sky is the <span class="red">limit</span></h1>
+      </div>
+      <a class="scroll-cue" href="#intro"><span class="mouse"></span>SCROLL DOWN</a>
+    </div>
+    {cards.map((c, i) => (
+      <div class={`slide card-slide t-${c.theme}`}>
+        <div class="hcard">
+          <div class="panel">
+            <span class="kicker">{c.kicker}</span>
+            <h2 data-split="chars">{c.title} <span class="accent">{c.red}</span></h2>
+            <p>{c.text}</p>
+            <a class="btn" href={c.cta.href}>{c.cta.label} <Arrow /></a>
+            <span class="panel-scroll" aria-hidden="true">Scroll</span>
+          </div>
+          <div class="pic"><img src={c.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+        </div>
+      </div>
+    ))}
+    <div class="rail" aria-hidden="true"><span>Follow us</span></div>
+    <a class="rail-in" href="https://www.linkedin.com/company/japan-marine-s-pte-ltd/" rel="noopener" aria-label="JMS Group on LinkedIn">in</a>
+    <div class="dots" role="group" aria-label="Go to slide">
+      {Array.from({ length: total }, (_, i) => <button aria-current={String(i === 0)} aria-label={`Slide ${i + 1} of ${total}`}><span>0{i + 1}</span><i></i></button>)}
+    </div>
+  </section>
+
+  <section class="intro" id="intro">
+    <div class="ship-wrap" aria-hidden="true"><img src="/theme/HomeIntroSecbg.jpg" alt="" loading="lazy" data-parallax="0.16" /></div>
+    <div class="wrap">
+      <span class="kicker" data-reveal>When it comes to the Sea</span>
+      <h2 data-split="words">Innovation is what drives <span class="red">us.</span></h2>
+      <div class="intro-cols">
+        <div class="intro-txt">
+          <p data-reveal>At JMS, we strive to conquer the daring challenges of the sea. With a legacy of 25+ years' experience in the marine industry, we're dedicated to enhancing your maritime journey.</p>
+          <p data-reveal>JMS Group is a trusted global player that focuses on procurement, marketing, supplying and distribution of OEM marine spares after sourcing them from leading Japanese, Korean and worldwide manufacturers.</p>
+          <p data-reveal>To achieve this, we have forged exclusive agreements with manufacturers, enabling global distribution of products and offerings from other network manufacturers, so the benefits of our extensive experience and network are passed on to our clients.</p>
+          <div data-reveal style="margin-top:28px"><a class="btn" href="/about-us/">Explore more <Arrow /></a></div>
+        </div>
+        <div class="istats">
+          {stats.map((s) => <div class="istat" data-reveal><b data-count>{s.value}</b><span set:html={s.label.replace(' ', '<br />')} /></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wheel-sec" aria-labelledby="wheel-title">
+    <h2 id="wheel-title" class="sr-only">Endless possibilities: the equipment we supply</h2>
+    <div class="wrap">
+      <div class="wheel-grid">
+        <ul class="wheel-list l">{left.map((p) => <li><a href={`/product/${p.slug}/`}>{p.name}</a></li>)}</ul>
+        <div class="wheel">
+          <img class="arc" src="/theme/HEPossiTitleImg.png" alt="" />
+          <div class="prop"><div class="prop-inner">
+            <img src="/theme/liaviewhandleImg.png" alt="" />
+            <img src="/theme/liaviewhandleImg1.png" alt="" />
+          </div></div>
+          <div class="hub">{all.map((p) => <img src={p.img} alt="" loading="lazy" />)}</div>
+        </div>
+        <ul class="wheel-list r">{right.map((p) => <li><a href={`/product/${p.slug}/`}>{p.name}</a></li>)}</ul>
+      </div>
+      <div class="wheel-foot" data-reveal><a class="link-arrow" href="/products/">Discover our products <Arrow /></a></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="row" data-dir="1">{[0, 1].map(() => <div style="display:flex">{[0, 1, 2, 3].map(() => <span>{phrase} <b>•</b></span>)}</div>)}</div>
+    <div class="row fill" data-dir="-1">{[0, 1].map(() => <div style="display:flex">{[0, 1, 2, 3].map(() => <span>{phrase} •</span>)}</div>)}</div>
+  </div>
+
+  <section class="brands-sec">
+    <img class="ship" src="/theme/BeforeShipImg.png" alt="" loading="lazy" />
+    <div class="wrap">
+      <div class="brands-grid">
+        <h2 data-split="words">Experience<br />the finest<br />brands<br /><span class="red">through</span></h2>
+        <div class="side" data-reveal>Our products<br />&amp; services<br />across the<br />globe from</div>
+        <ul class="flags">
+          {flags.map(([name, f]) => <li><a href={`/products/?country=${name}`}>{name} <img src={`/theme/${f}-flag-icon.png`} alt="" /></a></li>)}
+        </ul>
+      </div>
+      <div class="more" data-reveal><a class="link-arrow" href="/products/">Explore more products <Arrow /></a></div>
+    </div>
+  </section>
+
+  <section class="anchor-sec">
+    <img class="bg" src="/images/2023/05/enqunowsecbg.jpg" alt="" loading="lazy" />
+    <div class="wrap">
+      <div class="inner">
+        <div class="eyebrow" data-reveal style="color:#fff">Enquire now</div>
+        <h2 data-split="words">Drop anchor<br />raise questions</h2>
+        <p data-reveal>Contact us for more information.</p>
+        <div data-reveal><a class="btn" href="/enquire/">Enquire now <Arrow /></a></div>
+      </div>
+    </div>
+  </section>
+</Base>

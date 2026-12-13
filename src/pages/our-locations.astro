@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import { offices } from '../data/site';
+const flag: Record<string, string> = {
+  Japan: 'japan-01.svg', Singapore: 'singapore-01.svg', Korea: 'korea-01.svg', China: 'china-01.svg',
+  India: 'india-01.svg', Bangladesh: 'bangladesh-01.svg', UAE: 'uae-01.svg', Greece: 'greece-01.svg',
+  Türkiye: 'turkey-01.svg', Philippines: 'Philippines-flag.png', Indonesia: 'Indonesia-flag.png', Norway: 'Norway-flag.png',
+  Poland: 'Poland-flag.png', 'United Kingdom': 'uk-flag.png',
+};
+const flagFor = (c: string) => flag[c.split(' — ')[0]];
+---
+<Base title="Our Locations" description="JMS Group offices in Japan, Singapore, Korea, China, India, Bangladesh, the UAE, Greece, Türkiye, the Philippines, Indonesia, Norway, Poland and the UK.">
+  <Banner title="Reach Us" red="Globally" crumb="Our locations" image="/theme/ContactBanImgBg.jpg" />
+  <section class="section">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:40px">
+        <div>
+          <div class="eyebrow" data-reveal>Global connect</div>
+          <h2 class="sec-title" data-split="words">Offices in {offices.length} <span class="red">locations</span></h2>
+        </div>
+        <p class="lead" data-reveal>Our network connects the world's major shipping economies and emerging markets, so there is always a team close to your port.</p>
+      </div>
+      <div class="offices">
+        {offices.map((o) => (
+          <div class="office" data-reveal>
+            <h2>{flagFor(o.country) && <img src={`/theme/${flagFor(o.country)}`} alt="" loading="lazy" />}{o.country}</h2>
+            {o.entities.map((e) => (
+              <div>
+                {e.name && <h3>{e.name}</h3>}
+                <address>{e.address.map((l) => <>{l}<br /></>)}</address>
+                <dl>{e.contacts.map((c) => <><dt>{c.label}</dt><dd><a href={c.href}>{c.value}</a></dd></>)}</dl>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
