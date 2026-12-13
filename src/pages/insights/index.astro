@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import { getInsights } from '../../data/insights';
+const posts = await getInsights();
+const [first, ...rest] = posts;
+---
+<Base title="Maritime Insights" description="A weekly brief on the shipping news that matters to ship owners, superintendents and engine rooms: regulation, machinery, spares and the yards, from JMS Group.">
+  <Banner title="Maritime" red="Insights" crumb="Insights" image="/theme/CollaboraBanImgBg.jpg" />
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker" data-reveal>A new brief every Monday</span>
+      <h2 class="sec-title" data-split="words">What's moving in <span class="red">shipping</span></h2>
+      {posts.length === 0 && <p>The first brief is on its way.</p>}
+      {first && <div class="insights-feature"><InsightCard post={first} big /></div>}
+      {rest.length > 0 && <div class="insights-grid">{rest.map((p) => <InsightCard post={p} />)}</div>}
+      <p class="insights-rss" data-reveal><a href="/insights/rss.xml">Subscribe by RSS</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,61 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import { getInsights, fmtDate, readMins } from '../../data/insights';
+
+export async function getStaticPaths() {
+  const posts = await getInsights();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 3) } }));
+}
+const { post, more } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = new URL(`/insights/${post.id}/`, Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
+  datePublished: d.date.toISOString(), image: new URL(d.cover, Astro.site).href, mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: 'JMS Group' },
+  publisher: { '@type': 'Organization', name: 'JMS Group (Japan Marine Group)', logo: { '@type': 'ImageObject', url: 'https://jmsgroup.jp/images/2023/05/JMSGroupLogo.png' } },
+  citation: d.sources.map((s) => s.url),
+};
+---
+<Base title={d.title} description={d.description} overDark>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="post-hero">
+    <img class="bgimg" src={d.cover} alt="" fetchpriority="high" />
+    <div class="wrap">
+      <div class="crumbs" data-reveal><a href="/">Home</a><i></i><a href="/insights/">Insights</a></div>
+      <p class="post-meta" data-reveal><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time> · {readMins(post.body)} min read{d.tags.length > 0 && <> · {d.tags.slice(0, 3).join(', ')}</>}</p>
+      <h1 data-split="words">{d.title}</h1>
+      <p class="post-lede" data-reveal>{d.description}</p>
+    </div>
+  </section>
+  <article class="section post">
+    <div class="wrap post-wrap">
+      <div class="prose"><Content /></div>
+      <aside class="post-side">
+        {d.sources.length > 0 && (
+          <div class="sources" data-reveal>
+            <h4>Sources</h4>
+            <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.title}</a><span>{s.name}</span></li>)}</ul>
+          </div>
+        )}
+        <div class="post-cta" data-reveal>
+          <h4>Need spares or a service team?</h4>
+          <p>OEM parts from Japan, Korea, China and Europe, delivered to your next port.</p>
+          <a class="btn red" href="/enquire/">Enquire now <Arrow /></a>
+        </div>
+      </aside>
+    </div>
+  </article>
+  {more.length > 0 && (
+    <section class="section soft">
+      <div class="wrap">
+        <h2 class="sec-title" data-split="words">More <span class="red">insights</span></h2>
+        <div class="insights-grid">{more.map((p) => <InsightCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import { stats } from '../data/site';
+import InsightCard from '../components/InsightCard.astro';
+import { getInsights } from '../data/insights';
+const latest = (await getInsights()).slice(0, 3);
 
 // Product wheel — same names and images as the live home page, linked to the product pages.
 const P = (name: string, slug: string, img: string) => ({ name, slug, img: `/images/2023/05/${img}.jpg` });
@@ -127,6 +130,18 @@ const phrase = 'Navigating beyond storms';
       <div class="more" data-reveal><a class="link-arrow" href="/products/">Explore more products <Arrow /></a></div>
     </div>
   </section>
+
+  {latest.length > 0 && (
+    <section class="section soft home-insights">
+      <div class="wrap">
+        <div class="hi-head">
+          <div><span class="kicker" data-reveal>Maritime insights</span><h2 class="sec-title" data-split="words">This week in <span class="red">shipping</span></h2></div>
+          <a class="btn outline" href="/insights/" data-reveal>All insights <Arrow /></a>
+        </div>
+        <div class="insights-grid">{latest.map((p) => <InsightCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
 
   <section class="anchor-sec">
     <img class="bg" src="/images/2023/05/enqunowsecbg.jpg" alt="" loading="lazy" />

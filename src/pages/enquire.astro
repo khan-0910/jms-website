@@ -58,9 +58,11 @@ import Arrow from '../components/Arrow.astro';
       try {
         const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
         const j = await r.json().catch(() => ({ ok: false }));
+        // analytics hook: outcome only, never the field values
+        window.dispatchEvent(new CustomEvent('jms:enquiry', { detail: { ok: !!j.ok, error_type: j.ok ? undefined : r.status >= 500 ? 'mail_failed' : 'invalid' } }));
         if (j.ok) { form.reset(); status.textContent = 'Thank you — your enquiry has been sent. Our team will reply shortly.'; }
         else status.textContent = j.error || 'Something went wrong. Please email sales@jmsgroup.jp.';
-      } catch { status.textContent = 'Network error. Please try again or email sales@jmsgroup.jp.'; }
+      } catch { window.dispatchEvent(new CustomEvent('jms:enquiry', { detail: { ok: false, error_type: 'network' } })); status.textContent = 'Network error. Please try again or email sales@jmsgroup.jp.'; }
       finally { btn.disabled = false; (document.getElementById('started') as HTMLInputElement).value = String(Date.now()); }
     });
   </script>

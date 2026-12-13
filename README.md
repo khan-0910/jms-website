@@ -65,3 +65,57 @@ Every push to `main` builds the site and publishes it to GitHub Pages (`.github/
 Pages serves the site from `/<repo-name>/`, so `scripts/pages-base.mjs` prefixes all root paths after the build.
 The preview is marked `noindex` so it never competes with jmsgroup.jp in search.
 The enquiry form doesn't send from the preview, because Pages can't run `api/enquiry.js`. It works once deployed on Vercel.
+
+## Analytics and consent
+
+This follows the audit plan (Milestones 3–5): reuse the existing GA4 property, put it behind consent, and add GTM later.
+
+- **Nothing from Google loads until a visitor clicks Accept.** Consent Mode v2 defaults to "denied" in `<head>`, and a "Cookie settings" link in the footer lets visitors change their mind. Rejecting also clears `_ga` cookies.
+- **Tags are set by environment variables, so previews never send data to the real property.**
+
+| Variable | Where | Value |
+| --- | --- | --- |
+| `PUBLIC_GA4_ID` | Vercel (production only) | `G-GNJWX60WF8`, the existing property. Set it once the owner is found and the privacy adviser approves |
+| `PUBLIC_GTM_ID` | Vercel (production only) | `GTM-…` once the JMS container exists. When set, GTM replaces direct gtag, so nothing is counted twice |
+| `PUBLIC_BING_VERIFICATION` | Vercel | Bing token, or import the site from Search Console instead |
+| `PUBLIC_CONSENT_PREVIEW=1` | GitHub Pages preview | Shows the banner but loads no tags |
+
+- **Events, from the audit spec (`src/scripts/analytics.ts`):**
+  - `page_view` with `content_group`
+  - `contact_click` (`cta_text`, `cta_location`)
+  - `email_click` (`mailbox`, the part before the @ only)
+  - `phone_click`, `whatsapp_click`
+  - `enquiry_start`, `enquiry_submit` (mark it as the key event in GA4) and `enquiry_error` (`error_type`)
+  - File downloads are covered by GA4 enhanced measurement.
+- **No form field values, names, emails or phone numbers are ever sent.**
+- **Search Console:** the existing verification token is in the page head. The sitemap is now `/sitemap-index.xml` (Yoast's was `/sitemap_index.xml`), so resubmit it after launch.
+- **Still needs a person:**
+  - the cookie and privacy policy text (legal review)
+  - GA4 settings (14-month retention, internal traffic filter, Signals off)
+  - the Looker Studio report
+
+## Maritime insights (weekly blog)
+
+Posts are Markdown files in `src/content/insights/`. They appear at `/insights/`, on the home page and in `/insights/rss.xml`.
+
+**Automatic weekly post.** `.github/workflows/weekly-insight.yml` runs every Monday at 09:00 Japan time. You can also run it by hand from the Actions tab.
+- `scripts/weekly-post.mjs` reads the feeds in `scripts/feeds.json`:
+  - The Motorship
+  - Marine Insight
+  - Splash247
+  - Seatrade Maritime
+  - The Maritime Executive
+  - Hellenic Shipping News
+  - gCaptain
+  - MarineLink
+  - The Loadstar
+- It scores the week's stories for relevance to JMS: machinery, spares, regulation, yards, decarbonisation and Asia.
+- It skips casualty, crime and political stories and anything already used, then writes a post and publishes it.
+
+**How each post is written:**
+- **Without an API key** the post is a digest: the top headline, a short attributed quote, a link to the full story, and four more headlines.
+- **With `ANTHROPIC_API_KEY`** set as a repo secret, Claude writes an original 400–500 word brief from the top stories. It links every source, and the script rejects any link that wasn't one of the supplied stories. Cost is a few cents a week.
+- **Set the repo variable `BLOG_REVIEW=true`** and each week's post opens as a pull request instead. Merging it publishes the post. This is recommended once AI writing is on.
+- **To write a post by hand,** add a `.md` file with the same front matter (`title`, `description`, `date`, `cover`, `tags`, `sources`).
+
+Only headlines and short quotes are taken from publishers, always with a link back. Check each publisher's terms before launch.

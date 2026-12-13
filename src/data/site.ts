@@ -8,6 +8,7 @@ export const nav = [
   { label: 'Collaboration', href: '/collaboration/' },
   { label: 'Our Bankers', href: '/bankers/' },
   { label: 'Our Locations', href: '/our-locations/' },
+  { label: 'Insights', href: '/insights/' },
 ];
 
 export const stats = [

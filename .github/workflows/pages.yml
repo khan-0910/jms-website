@@ -23,6 +23,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # show the cookie banner on the preview, but load no tags (no GA4/GTM ids here)
+          PUBLIC_CONSENT_PREVIEW: '1'
       - run: node scripts/pages-base.mjs ${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:

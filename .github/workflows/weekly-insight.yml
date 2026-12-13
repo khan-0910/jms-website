@@ -1,0 +1,50 @@
+# Writes one maritime insights post every Monday, 09:00 Japan time (00:00 UTC).
+# Optional repo settings (Settings → Secrets and variables → Actions):
+#   secret   ANTHROPIC_API_KEY  → Claude writes an original brief from the week's top stories (else a short linked digest)
+#   variable BLOG_MODEL         → Claude model id (default claude-sonnet-5-5)
+#   variable BLOG_REVIEW=true   → open a pull request for a person to approve instead of publishing straight away
+name: Weekly maritime insight
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: weekly-insight
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: write
+        run: node scripts/weekly-post.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLOG_MODEL: ${{ vars.BLOG_MODEL }}
+      - name: Publish or open for review
+        if: steps.write.outputs.file != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.write.outputs.file }}
+          TITLE: ${{ steps.write.outputs.title }}
+        run: |
+          git config user.name "jms-insights-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ vars.BLOG_REVIEW }}" = "true" ]; then
+            branch="insight/$(date -u +%F)"
+            git switch -c "$branch"
+            git add "$FILE" && git commit -m "Weekly insight: $TITLE"
+            git push -u origin "$branch"
+            gh pr create --title "Weekly insight: $TITLE" --body "New weekly post at \`$FILE\`. Check facts and links, then merge to publish."
+          else
+            git add "$FILE" && git commit -m "Weekly insight: $TITLE"
+            git push
+            # pushes made with the workflow token don't trigger other workflows, so start the Pages deploy directly
+            gh workflow run pages.yml --ref main
+          fi

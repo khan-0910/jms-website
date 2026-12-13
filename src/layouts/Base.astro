@@ -6,6 +6,13 @@ import products from '../data/products.json';
 interface Props { title: string; description: string; overDark?: boolean }
 const { title, description, overDark = false } = Astro.props;
 const path = Astro.url.pathname;
+// Analytics IDs come from environment variables, so previews never send data to the real property.
+// Production (Vercel): PUBLIC_GA4_ID=G-GNJWX60WF8, later PUBLIC_GTM_ID once the container exists (GTM then replaces gtag).
+const GA4 = import.meta.env.PUBLIC_GA4_ID || '';
+const GTM = import.meta.env.PUBLIC_GTM_ID || '';
+const consentOn = Boolean(GA4 || GTM || import.meta.env.PUBLIC_CONSENT_PREVIEW === '1');
+const gscToken = '-xL98mcfpi_q-r7LxseQum8C86gKzI7q5lY_b23cQq0'; // existing Search Console token, same as live site
+const bingToken = import.meta.env.PUBLIC_BING_VERIFICATION || '';
 const fullTitle = title === 'Home' ? 'JMS Group — Japan Marine Group | OEM Marine Spare Parts' : `${title} | JMS Group`;
 const canonical = new URL(path, Astro.site).href;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -38,7 +45,17 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
     '@context': 'https://schema.org', '@type': 'Organization', name: 'JMS Group (Japan Marine Group)',
     url: 'https://jmsgroup.jp/', logo: 'https://jmsgroup.jp/images/2023/05/JMSGroupLogo.png', email: 'sales@jmsgroup.jp',
     sameAs: ['https://www.linkedin.com/company/japan-marine-s-pte-ltd/'] })} />
-  <!-- Analytics intentionally absent: GTM/GA4 is added only after the consent banner is approved. -->
+  <meta name="google-site-verification" content={gscToken} />
+  {bingToken && <meta name="msvalidate.01" content={bingToken} />}
+  <link rel="alternate" type="application/rss+xml" title="JMS Group maritime insights" href="/insights/rss.xml" />
+  {consentOn && <script is:inline define:vars={{ GA4, GTM }}>
+    // Consent Mode v2: everything denied until the visitor chooses. No Google script is loaded here.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+    gtag('set', 'ads_data_redaction', true);
+    window.__jmsTags = { ga: GA4, gtm: GTM };
+  </script>}
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -95,8 +112,18 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
         <p style="margin-top:18px">ISO 9001:2015 certified supplier of OEM marine spares from Japan, Korea, China and Europe.</p>
       </div>
     </div>
-    <div class="foot-bottom"><div class="wrap"><span>Copyright © {new Date().getFullYear()} JMS Group. All rights reserved.</span><a href="/our-locations/">Offices in 15 locations</a></div></div>
+    <div class="foot-bottom"><div class="wrap"><span>Copyright © {new Date().getFullYear()} JMS Group. All rights reserved.</span><span class="foot-links">{consentOn && <a href="#" data-cookie-settings>Cookie settings</a>}<a href="/our-locations/">Offices in 15 locations</a></span></div></div>
   </footer>
+  {consentOn && (
+    <div class="consent" id="consent" role="dialog" aria-label="Cookie choice" aria-live="polite" hidden>
+      <p><b>Can we measure visits?</b> We'd like to use Google Analytics to see which pages help visitors. It stays off unless you accept, and you can change your mind any time under Cookie settings.</p>
+      <div class="consent-btns">
+        <button class="btn red" type="button" data-consent="granted">Accept</button>
+        <button class="btn outline" type="button" data-consent="denied">Reject</button>
+      </div>
+    </div>
+  )}
   <script>import '../scripts/motion.ts';</script>
+  {consentOn && <script>import '../scripts/analytics.ts';</script>}
 </body>
 </html>
