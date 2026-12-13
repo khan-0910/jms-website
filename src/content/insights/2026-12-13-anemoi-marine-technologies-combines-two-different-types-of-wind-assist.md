@@ -36,5 +36,3 @@ This week's pick comes from **Hellenic Shipping News**: [Anemoi Marine Technolog
 - [IMO Experts Recommend New Emissions Factors For Methane-Based Marine Fuels](https://www.hellenicshippingnews.com/imo-experts-recommend-new-emissions-factors-for-methane-based-marine-fuels/) — Hellenic Shipping News
 - [Indonesian Ship Recycling Yard Becomes First In Southeast Asia To Get ClassNK Certification](https://www.marineinsight.com/classnk-certifies-indonesia-ship-recycling-yard-southeast-asia-indonesia-ship-re/) — Marine Insight
 - [OOCL commits over $4bn to 27 container ships](https://www.seatrade-maritime.com/containers/oocl-commits-over-4bn-to-27-container-ships) — Seatrade Maritime
-
-*JMS Group picks one story a week from leading maritime publishers. Headlines and short quotes belong to their publishers; follow the links for the full articles.*

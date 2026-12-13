@@ -147,8 +147,6 @@ function digest() {
     `[Read the full story at ${top.source}](${top.url}).`,
     others.length ? '\n## Also this week\n' : '',
     ...others.slice(0, 4).map((o) => `- [${o.title}](${o.url}) — ${o.source}`),
-    '',
-    '*JMS Group picks one story a week from leading maritime publishers. Headlines and short quotes belong to their publishers; follow the links for the full articles.*',
   ].join('\n');
   return { kind: 'digest', title: top.title, description: clip(top.text, 155), tags: tagsFrom(top), sources: picks.slice(0, 5), body };
 }
