@@ -74,7 +74,16 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.1; margin: 0 0 .5em; }
 .over-dark .site-header:not(.scrolled) .logo .lg-white { opacity: 1; }
 .over-dark .site-header:not(.scrolled) .logo .lg-color { opacity: 0; }
 .over-dark .site-header:not(.scrolled) .menu-btn { color: #fff; }
-.over-dark .site-header:not(.scrolled) .head-actions .btn { --bg: #fff; --fg: #090909; }
+.over-dark .site-header:not(.scrolled) .head-actions .btn { --bg: #fff; --fg: #333; height: 35px; padding: 0 20px; font-size: 14px; letter-spacing: .2px; }
+/* home hero: full-width transparent header, as on the live site (logo 74px tall, 30px from the edge) */
+@media (min-width: 641px) {
+  .over-dark .site-header:not(.scrolled) { padding: 15px 30px; }
+  .over-dark .site-header:not(.scrolled) .bar { max-width: none; height: 74px; padding: 0; }
+  .over-dark .site-header:not(.scrolled) .logo, .over-dark .site-header:not(.scrolled) .logo img { height: 74px; }
+  .over-dark .site-header:not(.scrolled) .head-actions { gap: 30px; margin-right: 15px; }
+  .over-dark .site-header:not(.scrolled) .menu-btn { font-size: 14px; letter-spacing: .2px; }
+}
+.site-header, .site-header .bar, .site-header .logo, .site-header .logo img { transition: padding .4s var(--ease), height .4s var(--ease), max-width .4s var(--ease), background .4s, box-shadow .4s, opacity .4s; }
 @media (max-width: 640px) { .head-actions .btn { display: none; } .site-header { padding: 12px 14px; } .site-header .bar { height: 62px; } .site-header .logo, .site-header .logo img { height: 46px; } }
 
 /* full-screen menu */
@@ -97,6 +106,7 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.1; margin: 0 0 .5em; }
 .hero { position: relative; background: var(--navy) url('/theme/HSecsThreeBg.jpg') center/cover; color: #fff; overflow: hidden; }
 .s0 { position: relative; height: 100svh; min-height: 620px; display: grid; align-items: center; }
 .s0 .txt { padding: 110px var(--gutter) 90px calc(var(--gutter) + 2vw); }
+@media (min-width: 861px) { .hero .s0 .txt { padding-left: 11.9vw; } .hero .s0 .kicker { font-size: 6vw; letter-spacing: -1px; } .hero .s0 h1 { font-size: 14vw; letter-spacing: -.03em; } }
 .hero .kicker { font-family: var(--display); font-size: clamp(2.2rem, 4.8vw, 5.4rem); line-height: .95; display: block; }
 .s0 h1 { font-family: var(--display); font-weight: 400; color: #fff; font-size: clamp(4.6rem, 13vw, 12.6rem); line-height: .86; margin: 0; }
 .card-slide { padding: 0 var(--gutter) 28px; }

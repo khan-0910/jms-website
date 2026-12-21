@@ -123,7 +123,10 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
       </div>
     </div>
   )}
-  <script>import '../scripts/motion.ts';</script>
-  {consentOn && <script>import '../scripts/analytics.ts';</script>}
+  <script>
+    // One unconditional script: conditional <script> tags shift Astro's script numbering and can load the wrong file.
+    import '../scripts/motion.ts';
+    if ((window as any).__jmsTags) import('../scripts/analytics.ts');
+  </script>
 </body>
 </html>
