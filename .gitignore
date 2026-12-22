@@ -4,3 +4,5 @@ dist/
 .vercel/
 .env*
 *.db
+# privacy draft: keep out of the public repo until JMS's adviser approves it (see README), then delete this line
+src/content/policy/

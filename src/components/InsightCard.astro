@@ -4,7 +4,7 @@ interface Props { post: { id: string; data: { title: string; description: string
 const { post, big = false } = Astro.props;
 ---
 <a class:list={['icard', { big }]} href={`/insights/${post.id}/`} data-reveal>
-  <div class="ph"><img src={post.data.cover} alt="" loading="lazy" /></div>
+  <div class="ph"><img src={post.data.cover} alt="" sizes={big ? '(max-width: 900px) 92vw, 720px' : '(max-width: 640px) 92vw, 420px'} loading="lazy" /></div>
   <div class="body">
     <span class="lbl"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time>{post.data.tags[0] && <> · {post.data.tags[0]}</>}</span>
     <h3>{post.data.title}</h3>

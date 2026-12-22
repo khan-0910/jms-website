@@ -12,9 +12,20 @@ const total = p.brands_by_country.reduce((n, c) => n + c.brands.length, 0);
 const origins = p.brands_by_country.map((c) => c.country).join(', ');
 const name = p.title.replace(/\b\w+/g, (w) => (w.length > 3 && w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w));
 const flag: Record<string, string> = { Japan: 'japan-flag-icon.png', Korea: 'korea-flag-icon.png', China: 'china-flag-icon.png', Europe: 'europe-flag-icon.png' };
+// No price or reviews are shown, and Google rejects "Product" markup without them, so this is a Service plus breadcrumbs.
+const pageUrl = new URL(`/product/${p.slug}/`, Astro.site).href;
+const at = (path: string) => new URL(path, Astro.site).href;
+const brands = [...new Set(p.brands_by_country.flatMap((c) => c.brands))];
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Service', '@id': pageUrl + '#service', name: `${name} spare parts supply`, serviceType: 'Marine spare parts supply', url: pageUrl, image: at(img(p.image)),
+    description: `${name} spare parts and equipment from ${total} brands across ${origins}.`,
+    provider: { '@type': 'Organization', name: 'JMS Group (Japan Marine Group)', url: at('/') }, brand: brands.map((b) => ({ '@type': 'Brand', name: b })) },
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Products', '/products/'], [name, `/product/${p.slug}/`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: at(u) })) },
+] };
 const related =products.filter((x) => x.slug !== p.slug && x.category.some((c) => c !== 'Uncategorized' && p.category.includes(c))).slice(0, 4);
 ---
 <Base title={`${name} spare parts`} description={`${name} spare parts and equipment from ${total} brands across ${origins}. Request a quote from JMS Group.`}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
   <Banner title={p.title} crumb="Products" image="/theme/AboutBanImg.jpg" />
   <section class="section">
     <div class="wrap split" style="align-items:start">
@@ -32,7 +43,7 @@ const related =products.filter((x) => x.slug !== p.slug && x.category.some((c) =
   </section>
   {related.length > 0 && (
     <section class="section soft"><div class="wrap"><h2 class="sec-title" data-split="words">Related <span class="red">equipment</span></h2>
-      <div class="cards" style="margin-top:28px">{related.map((r) => <a class="card" href={`/product/${r.slug}/`} data-reveal><div class="ph"><img src={img(r.image)} alt={r.title} loading="lazy" /><span class="tag">Show more</span></div><div class="body"><div class="lbl">Product name</div><h3>{r.title}</h3></div></a>)}</div>
+      <div class="cards" style="margin-top:28px">{related.map((r) => <a class="card" href={`/product/${r.slug}/`} data-reveal><div class="ph"><img src={img(r.image)} alt={r.title} sizes="(max-width: 640px) 92vw, 320px" loading="lazy" /><span class="tag">Show more</span></div><div class="body"><div class="lbl">Product name</div><h3>{r.title}</h3></div></a>)}</div>
     </div></section>
   )}
 </Base>

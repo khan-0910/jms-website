@@ -26,7 +26,7 @@ const list = [...products].sort((a, b) => a.title.localeCompare(b.title));
           <a class="card" href={`/product/${p.slug}/`}
              data-countries={p.brands_by_country.map((c) => c.country).join('|')}
              data-text={(p.title + ' ' + p.brands_by_country.flatMap((c) => c.brands).join(' ')).toLowerCase()}>
-            <div class="ph"><img src={img(p.image)} alt={p.title} loading="lazy" /><span class="tag">Show more</span></div>
+            <div class="ph"><img src={img(p.image)} alt={p.title} sizes="(max-width: 640px) 92vw, 320px" loading="lazy" /><span class="tag">Show more</span></div>
             <div class="body">
               <div class="lbl">Product name</div>
               <h3>{p.title}</h3>

@@ -119,3 +119,29 @@ Posts are Markdown files in `src/content/insights/`. They appear at `/insights/`
 - **To write a post by hand,** add a `.md` file with the same front matter (`title`, `description`, `date`, `cover`, `tags`, `sources`).
 
 Only headlines and short quotes are taken from publishers, always with a link back. Check each publisher's terms before launch.
+
+## Privacy page
+
+`src/content/policy/privacy.md` is a draft and is git-ignored, because this repo is public. `npm run dev` shows it at `/privacy/`; builds leave it out.
+To publish after JMS's adviser approves it: fill in every item in [square brackets], remove the draft note, set `approved: true`, delete the
+`src/content/policy/` line from `.gitignore`, and commit. The footer and cookie banner links then appear by themselves.
+
+## Images and fonts
+
+`scripts/optimize-images.mjs` runs at the end of every build. It writes WebP copies and phone sizes into `dist/`; the originals in `public/` are never changed.
+Bebas Neue and Poppins are served from this site, so no visitor IP address goes to Google Fonts.
+
+## Vercel
+
+`vercel.json` holds the redirects from old WordPress addresses, security headers and cache times. After a build, `node scripts/test-redirects.mjs` checks them.
+GitHub Pages ignores this file.
+
+## Uptime
+
+`.github/workflows/uptime.yml` checks https://jmsgroup.jp every 30 minutes (three pages and the HTTPS certificate). GitHub emails on a failed run.
+Set the repo variable `UPTIME_URL` to watch another address.
+
+## Extra analytics events
+
+`service_view` (product pages and ship repair, once per page) and `brochure_download` (links to PDF, Office or ZIP files). Both wait for consent.
+GA4's enhanced measurement also records `file_download`, so report on one of the two, not both.

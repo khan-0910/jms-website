@@ -104,7 +104,7 @@ const phrase = 'Navigating beyond storms';
             <img src="/theme/liaviewhandleImg.png" alt="" />
             <img src="/theme/liaviewhandleImg1.png" alt="" />
           </div></div>
-          <div class="hub">{all.map((p) => <img src={p.img} alt="" loading="lazy" />)}</div>
+          <div class="hub">{all.map((p) => <img src={p.img} alt="" sizes="240px" loading="lazy" />)}</div>
         </div>
         <ul class="wheel-list r">{right.map((p) => <li><a href={`/product/${p.slug}/`}>{p.name}</a></li>)}</ul>
       </div>

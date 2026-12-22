@@ -43,11 +43,22 @@ function loadTags() {
   document.head.append(s);
 }
 
+/* ---------- service_view: once per page, on pages that describe something JMS supplies or does ---------- */
+let viewed = false;
+function serviceView() {
+  if (viewed) return;
+  const product = path.match(/^\/product\/([^/]+)/)?.[1];
+  const service = product || (path.startsWith('/collaboration') ? 'ship-repair' : '');
+  if (!service) return;
+  viewed = true;
+  track('service_view', { service_name: service, service_type: product ? 'product' : 'service' });
+}
+
 function setConsent(analytics: 'granted' | 'denied', persist = true) {
   granted = analytics === 'granted';
   if (persist) save(analytics);
   window.gtag('consent', 'update', { analytics_storage: analytics });
-  if (granted) loadTags();
+  if (granted) { loadTags(); serviceView(); }
   else {
     // withdrawing consent: remove GA cookies already set on this domain
     for (const c of document.cookie.split(';')) {
@@ -69,7 +80,9 @@ document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('a');
   if (!a) return;
   const href = a.getAttribute('href') || '';
-  if (href.startsWith('mailto:')) track('email_click', { mailbox: href.slice(7).split('@')[0].toLowerCase() });
+  const doc = href.split(/[?#]/)[0].match(/([^/]+)\.(pdf|docx?|xlsx?|pptx?|zip)$/i);
+  if (doc) track('brochure_download', { file_name: doc[1].slice(0, 80), file_type: doc[2].toLowerCase() });
+  else if (href.startsWith('mailto:')) track('email_click', { mailbox: href.slice(7).split('@')[0].toLowerCase() });
   else if (href.startsWith('tel:')) track('phone_click');
   else if (/wa\.me|api\.whatsapp\.com/.test(href)) track('whatsapp_click');
   else if (/\/enquire\/?/.test(href)) track('contact_click', { cta_text: (a.textContent || '').trim().slice(0, 40), cta_location: where(a) });

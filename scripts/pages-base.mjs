@@ -13,7 +13,8 @@ const dir = fileURLToPath(new URL('../dist/', import.meta.url));
 const p = `(?!/)(?!${base.slice(1)}/)`;
 const rules = [
   [new RegExp(`((?:href|src|action|poster|data-src)=["'])/${p}`, 'g'), `$1${base}/`],
-  [new RegExp(`(srcset=["'][^"']*?)(^|\\s|,)/${p}`, 'g'), `$1$2${base}/`],
+  // every entry of a srcset list
+  [/srcset="[^"]*"/g, (m) => m.replace(new RegExp(`(["\\s,])/${p}`, 'g'), `$1${base}/`)],
   [new RegExp(`(url\\(["']?)/${p}`, 'g'), `$1${base}/`],
   [new RegExp(`(content=["']\\d+;\\s*url=)/${p}`, 'gi'), `$1${base}/`],
 ];
@@ -27,8 +28,6 @@ const walk = (d) => {
     let s = readFileSync(f, 'utf8');
     const before = s;
     for (const [re, to] of rules) s = s.replace(re, to);
-    // srcset lists can hold several paths; repeat until stable
-    for (let i = 0; i < 5; i++) { const t = s.replace(rules[1][0], rules[1][1]); if (t === s) break; s = t; }
     if (name.endsWith('.html') && !s.includes('name="robots"')) s = s.replace(/<head>/i, '<head><meta name="robots" content="noindex, nofollow">');
     if (s !== before) { writeFileSync(f, s); files++; }
   }

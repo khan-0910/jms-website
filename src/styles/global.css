@@ -434,3 +434,8 @@ a.card:hover .ph img { transform: scale(1.06); }
 }
 .home-insights .hi-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
 .home-insights .insights-grid { margin-top: 10px; }
+.policy-date { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: .9rem; line-height: 1.5; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); min-width: 110px; }
+.prose th { color: var(--navy); font-weight: 600; }
+.consent p a { color: #fff; }
