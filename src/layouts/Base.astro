@@ -11,9 +11,8 @@ import { policyLive } from '../data/policy';
 import Arrow from '../components/Arrow.astro';
 import { nav } from '../data/site';
 import products from '../data/products.json';
-interface Props { title: string; description: string; overDark?: boolean }
-const { title, description, overDark = false } = Astro.props;
-const path = Astro.url.pathname;
+interface Props { title: string; description: string; overDark?: boolean; path?: string; image?: string }
+const { title, description, overDark = false, path = Astro.url.pathname, image = new URL('/images/2023/09/JmbBanImgOne.jpg', Astro.site).href } = Astro.props;
 // Analytics IDs come from environment variables, so previews never send data to the real property.
 // Production (Railway): PUBLIC_GA4_ID=G-GNJWX60WF8, later PUBLIC_GTM_ID once the container exists (GTM then replaces gtag).
 const GA4 = import.meta.env.PUBLIC_GA4_ID || '';
@@ -38,7 +37,7 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('/images/2023/09/JmbBanImgOne.jpg', Astro.site).href} />
+  <meta property="og:image" content={image} />
   <meta name="theme-color" content="#143d75" />
   <link rel="icon" href="/images/2023/05/jmsLogo.png" />
   <link rel="preload" as="font" type="font/woff2" href={bebas} crossorigin />

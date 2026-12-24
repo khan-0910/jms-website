@@ -9,6 +9,7 @@ const KEY = 'jms-consent';
 const tags: Tags = window.__jmsTags || {};
 const live = Boolean(tags.ga || tags.gtm);
 let granted = false;
+const visits = document.querySelector('[data-article]') ? import('./visits.ts') : null; // our own article figures for /admin
 
 const stored = (): 'granted' | 'denied' | null => {
   try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.v === 1 ? v.analytics : null; } catch { return null; }
@@ -58,6 +59,7 @@ function setConsent(analytics: 'granted' | 'denied', persist = true) {
   granted = analytics === 'granted';
   if (persist) save(analytics);
   window.gtag('consent', 'update', { analytics_storage: analytics });
+  visits?.then((v) => (granted ? v.start() : v.stop()));
   if (granted) { loadTags(); serviceView(); }
   else {
     // withdrawing consent: remove GA cookies already set on this domain

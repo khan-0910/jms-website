@@ -5,7 +5,8 @@ export default defineConfig({
   site: 'https://jmsgroup.jp',
   trailingSlash: 'always',
   // sitemap-index.xml for Search Console and Bing (replaces Yoast's sitemap_index.xml)
-  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) }), optimizeImages()],
+  // articles have their own sitemap, written by the server
+  integrations: [sitemap({ filter: (page) => !/\/(404|admin|tpl\/.*)\/?$/.test(page), customSitemaps: ['https://jmsgroup.jp/sitemap-insights.xml'] }), optimizeImages()],
   // load the next page while the pointer hovers a link, so navigation feels instant
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   redirects: {

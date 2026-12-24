@@ -1,0 +1,99 @@
+---
+// The page JMS uses to write articles and see visitor figures. It holds no data itself: everything comes from
+// /admin/api after signing in (server/admin.mjs). It needs the server, so it does not work in `npm run dev`.
+import '@fontsource/bebas-neue/latin-400.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '../styles/global.css';
+import '../styles/admin.css';
+import { nav } from '../data/site';
+import products from '../data/products.json';
+const links = [...nav.filter((n) => n.href !== '/'), { label: 'Enquire', href: '/enquire/' }, ...products.map((p) => ({ label: p.title, href: `/product/${p.slug}/` }))];
+const topics = ['Machinery', 'Spare parts', 'Maintenance', 'Regulation', 'Shipyards', 'Decarbonisation', 'Company news'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>JMS admin</title>
+  <link rel="icon" href="/images/2023/05/jmsLogo.png" />
+</head>
+<body class="admin">
+  <section class="a-login" id="login" hidden>
+    <form>
+      <img src="/images/2023/05/JMSGroupLogo.png" alt="Japan Marine Group" width="120" height="87" />
+      <h1>Sign in</h1>
+      <label>Login<input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+      <p class="a-error" role="alert" hidden></p>
+      <button class="a-btn red">Sign in</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header class="a-top">
+      <a class="a-logo" href="#articles"><img src="/images/2023/05/JMSGroupLogo.png" alt="JMS" width="62" height="45" /></a>
+      <nav aria-label="Admin"><a href="#articles">Articles</a><a href="#visitors">Visitors</a></nav>
+      <div class="a-tools"><a href="/insights/" target="_blank">View site</a><a href="/admin/backup" download>Download backup</a><button type="button" id="logout">Sign out</button></div>
+    </header>
+    <p class="a-warn" id="storage" hidden>Storage is not connected, so nothing can be saved yet. Add a volume to this service in Railway.</p>
+
+    <main class="a-main" id="v-articles" hidden>
+      <div class="a-head"><h1>Articles</h1><a class="a-btn red" href="#new">New article</a></div>
+      <div id="list"></div>
+    </main>
+
+    <main class="a-main" id="v-visitors" hidden>
+      <div class="a-head"><h1>Visitors</h1></div>
+      <div class="a-filters">
+        <label>Period<select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="all">All time</option></select></label>
+        <label>Article<select id="which"></select></label>
+      </div>
+      <div id="figures"></div>
+      <p class="a-note">Only visitors who accept optional cookies are counted, so real numbers are higher. Your own visits while signed in are left out. Countries are worked out from the visitor's connection; no names or IP addresses are kept.</p>
+    </main>
+
+    <main class="a-main" id="v-edit" hidden>
+      <form id="editor-form" class="a-edit">
+        <div class="a-write">
+          <a class="a-back" href="#articles">All articles</a>
+          <label class="a-title"><span class="sr-only">Title</span><textarea name="title" rows="1" maxlength="160" placeholder="Article title" required></textarea></label>
+          <label>Summary <small>One or two sentences. Shown on the card and under the title.</small><textarea name="summary" rows="2" maxlength="300"></textarea></label>
+          <div class="a-bar" id="toolbar" role="toolbar" aria-label="Text style"></div>
+          <div class="a-body prose" id="body"></div>
+        </div>
+        <aside class="a-side">
+          <p class="a-status" id="status" role="status"></p>
+          <div class="a-actions">
+            <button type="button" class="a-btn red" id="publish">Publish</button>
+            <button type="button" class="a-btn" id="save">Save draft</button>
+            <button type="button" class="a-btn" id="preview">Preview</button>
+          </div>
+          <label>Date <small>A later date publishes it on that day, Japan time.</small><input type="date" name="date" required /></label>
+          <label>Topic<input name="topic" maxlength="40" list="topics" /></label>
+          <div class="a-cover">
+            <span class="a-lbl">Cover photo</span>
+            <div class="a-pic" id="cover"></div>
+            <div class="a-row"><button type="button" class="a-btn" id="cover-add">Choose photo</button><button type="button" class="a-link" id="cover-del">Remove</button></div>
+          </div>
+          <div class="a-row a-danger"><button type="button" class="a-link" id="unpublish">Take off the site</button><button type="button" class="a-link" id="delete">Delete article</button></div>
+        </aside>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="a-dialog" id="ask"><form method="dialog">
+    <h2></h2><p></p><label><span></span><input /></label>
+    <div class="a-row"><button class="a-btn red" value="ok">OK</button><button class="a-btn" value="" formnovalidate>Cancel</button></div>
+  </form></dialog>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden />
+  <form id="preview-form" method="post" action="/admin/preview" target="jms-preview" hidden><input name="article" /></form>
+  <datalist id="topics">{topics.map((t) => <option value={t} />)}</datalist>
+  <datalist id="links">{links.map((l) => <option value={l.href}>{l.label}</option>)}</datalist>
+  <div class="a-tip" id="tip" role="status" hidden></div>
+  <script>import '../scripts/admin.ts';</script>
+</body>
+</html>

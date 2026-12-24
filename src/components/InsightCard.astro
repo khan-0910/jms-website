@@ -1,14 +1,14 @@
 ---
-import { fmtDate } from '../data/insights';
-interface Props { post: { id: string; data: { title: string; description: string; date: Date; cover: string; tags: string[] } }; big?: boolean }
-const { post, big = false } = Astro.props;
+// Article card. The __words__ are filled in by server/insights.mjs for each article.
+interface Props { big?: boolean }
+const { big = false } = Astro.props;
 ---
-<a class:list={['icard', { big }]} href={`/insights/${post.id}/`} data-reveal>
-  <div class="ph"><img src={post.data.cover} alt="" sizes={big ? '(max-width: 900px) 92vw, 720px' : '(max-width: 640px) 92vw, 420px'} loading="lazy" /></div>
+<a class:list={['icard', { big }]} href="/insights/__slug__/" data-reveal>
+  <div class="ph"><img src="__cover__" srcset="__coverset__" alt="" sizes={big ? '(max-width: 900px) 92vw, 720px' : '(max-width: 640px) 92vw, 420px'} loading="lazy" /></div>
   <div class="body">
-    <span class="lbl"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time>{post.data.tags[0] && <> · {post.data.tags[0]}</>}</span>
-    <h3>{post.data.title}</h3>
-    <p>{post.data.description}</p>
+    <span class="lbl"><time datetime="__date__">__datetext__</time>__topicsuffix__</span>
+    <h3>__title__</h3>
+    <p>__summary__</p>
     <span class="more">Read <svg viewBox="0 0 18 10" width="18" height="10" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></span>
   </div>
 </a>

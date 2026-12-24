@@ -9,7 +9,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
 npm start        # production server on http://localhost:3000 (needs a build)
-npm test         # checks pages, redirects, headers and the form; sends no email
+npm test         # checks pages, redirects, headers, the form, /admin and articles; sends no email
 ```
 
 This PC's Windows application control blocks native build binaries, so `package.json` overrides Rollup and esbuild with their WebAssembly versions. On Railway the overrides can stay; they are only slower.
@@ -68,7 +68,7 @@ Test without sending anything: `MAIL_DRY_RUN=1 node scripts/test-enquiry.mjs`.
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
 Pages serves the site from `/<repo-name>/`, so `scripts/pages-base.mjs` prefixes all root paths after the build.
 The preview is marked `noindex` so it never competes with jmsgroup.jp in search.
-The enquiry form doesn't send from the preview, because Pages can't run `api/enquiry.js`. It works on Railway once the mailbox variables are set.
+The enquiry form, `/admin` and articles don't work on the preview, because Pages can't run the server. It works on Railway once the mailbox variables are set.
 
 ## Analytics and consent
 
@@ -98,31 +98,28 @@ This follows the audit plan (Milestones 3–5): reuse the existing GA4 property,
   - GA4 settings (14-month retention, internal traffic filter, Signals off)
   - the Looker Studio report
 
-## Maritime insights (weekly blog)
+## Maritime insights (articles) and /admin
 
-Posts are Markdown files in `src/content/insights/`. They appear at `/insights/`, on the home page and in `/insights/rss.xml`.
+JMS writes its own articles at **`/admin`** on the site. There is no automatic post and there are no news feeds.
 
-**Automatic weekly post.** `.github/workflows/weekly-insight.yml` runs every Monday at 09:00 Japan time. You can also run it by hand from the Actions tab.
-- `scripts/weekly-post.mjs` reads the feeds in `scripts/feeds.json`:
-  - The Motorship
-  - Marine Insight
-  - Splash247
-  - Seatrade Maritime
-  - The Maritime Executive
-  - Hellenic Shipping News
-  - gCaptain
-  - MarineLink
-  - The Loadstar
-- It scores the week's stories for relevance to JMS: machinery, spares, regulation, yards, decarbonisation and Asia.
-- It skips casualty, crime and political stories and anything already used, then writes a post and publishes it.
+- One login, from the Railway variables `ADMIN_USER` and `ADMIN_PASSWORD` (12 characters or more). Changing the password signs everyone out. Five wrong tries lock that visitor out for 15 minutes.
+- **Articles:** write or paste from Word, add photos, preview, save as a draft, publish, take off the site, delete. A later date publishes the article on that day (Japan time). The web address is fixed after the first publish.
+- **On the site:** the newest three are on the home page. All of them stay at `/insights/`, in `/insights/rss.xml` and in `/sitemap-insights.xml`.
+- **Links in articles** can only go to this site, an email address or a phone number. Links to other websites are removed when pasted (`server/safe-link.mjs`).
+- **Visitors:** visits, average time on the article and countries, per article and period. A visit is recorded only after the visitor accepts optional cookies. Each record is a random id, article, day, country and seconds. The IP address is used in memory to find the country and is never stored. Visits by a signed-in admin and by robots are left out.
 
-**How each post is written:**
-- **Without an API key** the post is a digest: the top headline, a short attributed quote, a link to the full story, and four more headlines.
-- **With `ANTHROPIC_API_KEY`** set as a repo secret, Claude writes an original 400–500 word brief from the top stories. It links every source, and the script rejects any link that wasn't one of the supplied stories. Cost is a few cents a week.
-- **Set the repo variable `BLOG_REVIEW=true`** and each week's post opens as a pull request instead. Merging it publishes the post. This is recommended once AI writing is on.
-- **To write a post by hand,** add a `.md` file with the same front matter (`title`, `description`, `date`, `cover`, `tags`, `sources`).
+| File | What it does |
+| --- | --- |
+| `server/store.mjs` | The database: one SQLite file with articles, photos, visits and sessions |
+| `server/insights.mjs` | Fills the page templates built by Astro (`src/pages/tpl/`, `src/pages/insights/index.astro`, the home page strip) |
+| `server/admin.mjs`, `src/pages/admin.astro`, `src/scripts/admin.ts` | Login, editor and figures |
+| `server/visits.mjs`, `src/scripts/visits.ts` | Visit counting |
 
-Only headlines and short quotes are taken from publishers, always with a link back. Check each publisher's terms before launch.
+**Storage.** On Railway the file is on the service's volume (`RAILWAY_VOLUME_MOUNT_PATH`). Without a volume `/admin` refuses to save. "Download backup" in `/admin` gives a full copy of the file; GitHub does not hold the articles.
+
+**On this computer.** `/admin` and articles need the production server: put `ADMIN_USER` and `ADMIN_PASSWORD` in `.env` (git-ignored), then `npm run build` and `npm start`. Local articles are kept in `data/` and are separate from the live ones.
+
+Country data: `@ip-location-db/geo-whois-asn-country-mmdb` (CC0). Update the package now and then to keep it current.
 
 ## Privacy page
 
@@ -139,7 +136,8 @@ Bebas Neue and Poppins are served from this site, so no visitor IP address goes 
 
 Test address: https://jms-website-production.up.railway.app (project `jms-website`, Singapore region).
 Railway runs `npm run build`, then `npm start`. These are set by hand in the service's Settings, because new Railway services ignore `railway.json`: health check path `/healthz`, region, domain (port 8080).
-Automatic redeploys on a push to `main` need Railway's GitHub app to have access to this repo. Without it, deploy by hand from Railway.
+A volume mounted at `/data` holds the articles. Variables: `ADMIN_USER`, `ADMIN_PASSWORD`, the mailbox ones above and the `PUBLIC_*` ones.
+Automatic redeploys on a push to `main` need Railway's GitHub app to have access to this repo. Without it, deploy by hand from Railway. Articles don't need a deploy.
 `server/index.mjs` serves `dist/` and adds security headers and cache times. `server/redirects.mjs` holds the redirects from old WordPress addresses.
 Any address other than jmsgroup.jp is served with `noindex`, so the `*.up.railway.app` copy stays out of search results.
 `PUBLIC_*` variables are read at build time, so redeploy after changing one.
