@@ -15,7 +15,7 @@ interface Props { title: string; description: string; overDark?: boolean }
 const { title, description, overDark = false } = Astro.props;
 const path = Astro.url.pathname;
 // Analytics IDs come from environment variables, so previews never send data to the real property.
-// Production (Vercel): PUBLIC_GA4_ID=G-GNJWX60WF8, later PUBLIC_GTM_ID once the container exists (GTM then replaces gtag).
+// Production (Railway): PUBLIC_GA4_ID=G-GNJWX60WF8, later PUBLIC_GTM_ID once the container exists (GTM then replaces gtag).
 const GA4 = import.meta.env.PUBLIC_GA4_ID || '';
 const GTM = import.meta.env.PUBLIC_GTM_ID || '';
 const consentOn = Boolean(GA4 || GTM || import.meta.env.PUBLIC_CONSENT_PREVIEW === '1');
@@ -122,7 +122,7 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
   </footer>
   {consentOn && (
     <div class="consent" id="consent" role="dialog" aria-label="Cookie choice" aria-live="polite" hidden>
-      <p><b>Can we measure visits?</b> We'd like to use Google Analytics to see which pages help visitors. It stays off unless you accept, and you can change your mind any time under Cookie settings.{policyLive && <> <a href="/privacy/">Privacy and cookies</a></>}</p>
+      <p><b>We value your privacy</b> We use optional cookies to understand how visitors use our website and to improve it. They stay off unless you accept, and you can change your choice any time under Cookie settings.{policyLive && <> <a href="/privacy/">Privacy and cookies</a></>}</p>
       <div class="consent-btns">
         <button class="btn red" type="button" data-consent="granted">Accept</button>
         <button class="btn outline" type="button" data-consent="denied">Reject</button>

@@ -1,5 +1,5 @@
 # Builds the site and publishes a preview to GitHub Pages on every push to main.
-# The live site will run on Vercel (the enquiry form needs api/enquiry.js); this preview is static only.
+# The live site runs on Railway (server/index.mjs, needed for the enquiry form); this preview is static only.
 name: Deploy preview to GitHub Pages
 on:
   push:

@@ -1,4 +1,4 @@
-// Vercel serverless function: POST /api/enquiry
+// Request handler for POST /api/enquiry, mounted by server/index.mjs
 // Emails the enquiry (and any attachment) to the sales inbox. Nothing is stored:
 // the file stays in memory for the length of the request and is never written to disk.
 import Busboy from 'busboy';
@@ -6,7 +6,7 @@ import nodemailer from 'nodemailer';
 
 export const config = { api: { bodyParser: false } };
 
-const MAX_FILE = 4 * 1024 * 1024; // Vercel caps request bodies at 4.5 MB
+const MAX_FILE = 4 * 1024 * 1024; // server/index.mjs refuses bodies over 5 MB
 const ALLOWED = /\.(pdf|xls|xlsx|doc|docx|jpg|jpeg|png)$/i;
 const TYPES = ['Request a quote', 'General enquiry', 'Ship repair'];
 const LIMITS = { name: 120, company: 160, email: 200, phone: 40, type: 40, product: 160, message: 5000 };
@@ -36,6 +36,7 @@ export function transport() {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT || 587),
     secure: process.env.SMTP_PORT === '465',
+    connectionTimeout: 15000, // fail quickly if the host blocks SMTP (Railway does below the Pro plan)
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   });
 }

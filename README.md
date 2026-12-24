@@ -1,6 +1,6 @@
 # JMS Group website (rebuild, preview)
 
-Static Astro site rebuilt from the Nov 2026 WordPress export. **Not live and not deployed.** Nothing goes to Vercel or changes DNS until JMS approves.
+Static Astro site rebuilt from the Nov 2026 WordPress export. **Not live yet.** It is hosted on Railway; DNS for jmsgroup.jp stays as it is until JMS approves.
 
 ## Run it
 
@@ -8,9 +8,11 @@ Static Astro site rebuilt from the Nov 2026 WordPress export. **Not live and not
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
+npm start        # production server on http://localhost:3000 (needs a build)
+npm test         # checks pages, redirects, headers and the form; sends no email
 ```
 
-This PC's Windows application control blocks native build binaries, so `package.json` overrides Rollup and esbuild with their WebAssembly versions. On Vercel the overrides can stay; they are only slower.
+This PC's Windows application control blocks native build binaries, so `package.json` overrides Rollup and esbuild with their WebAssembly versions. On Railway the overrides can stay; they are only slower.
 
 ## What's here
 
@@ -37,9 +39,11 @@ All in `src/scripts/motion.ts`, using GSAP + ScrollTrigger and Lenis (no React o
 
 ## Enquiry form
 
-`api/enquiry.js` is a Vercel serverless function. It emails each enquiry to `sales@jmsgroup.jp` with the attachment (max 4 MB; PDF, Word, Excel or images). Nothing is stored. A hidden honeypot field and a 3-second minimum fill time filter spam.
+`api/enquiry.js` runs inside `server/index.mjs`. It emails each enquiry to `sales@jmsgroup.jp` with the attachment (max 4 MB; PDF, Word, Excel or images). Nothing is stored. A hidden honeypot field and a 3-second minimum fill time filter spam, and each visitor can send 5 enquiries per 10 minutes.
 
-Environment variables to set in Vercel:
+**Railway allows SMTP only on the Pro plan and above.** On Hobby, sending fails and the form tells people to email `sales@jmsgroup.jp`; it would need an email service with an HTTPS API instead.
+
+Environment variables to set in Railway (service > Variables):
 
 | Variable | Value |
 |---|---|
@@ -64,7 +68,7 @@ Test without sending anything: `MAIL_DRY_RUN=1 node scripts/test-enquiry.mjs`.
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
 Pages serves the site from `/<repo-name>/`, so `scripts/pages-base.mjs` prefixes all root paths after the build.
 The preview is marked `noindex` so it never competes with jmsgroup.jp in search.
-The enquiry form doesn't send from the preview, because Pages can't run `api/enquiry.js`. It works once deployed on Vercel.
+The enquiry form doesn't send from the preview, because Pages can't run `api/enquiry.js`. It works on Railway once the mailbox variables are set.
 
 ## Analytics and consent
 
@@ -75,10 +79,10 @@ This follows the audit plan (Milestones 3–5): reuse the existing GA4 property,
 
 | Variable | Where | Value |
 | --- | --- | --- |
-| `PUBLIC_GA4_ID` | Vercel (production only) | `G-GNJWX60WF8`, the existing property. Set it once the owner is found and the privacy adviser approves |
-| `PUBLIC_GTM_ID` | Vercel (production only) | `GTM-…` once the JMS container exists. When set, GTM replaces direct gtag, so nothing is counted twice |
-| `PUBLIC_BING_VERIFICATION` | Vercel | Bing token, or import the site from Search Console instead |
-| `PUBLIC_CONSENT_PREVIEW=1` | GitHub Pages preview | Shows the banner but loads no tags |
+| `PUBLIC_GA4_ID` | Railway (at launch) | `G-GNJWX60WF8`, the existing property. Set it once the owner is found and the privacy adviser approves |
+| `PUBLIC_GTM_ID` | Railway (at launch) | `GTM-…` once the JMS container exists. When set, GTM replaces direct gtag, so nothing is counted twice |
+| `PUBLIC_BING_VERIFICATION` | Railway | Bing token, or import the site from Search Console instead |
+| `PUBLIC_CONSENT_PREVIEW=1` | GitHub Pages, and Railway before launch | Shows the banner but loads no tags |
 
 - **Events, from the audit spec (`src/scripts/analytics.ts`):**
   - `page_view` with `content_group`
@@ -131,10 +135,12 @@ To publish after JMS's adviser approves it: fill in every item in [square bracke
 `scripts/optimize-images.mjs` runs at the end of every build. It writes WebP copies and phone sizes into `dist/`; the originals in `public/` are never changed.
 Bebas Neue and Poppins are served from this site, so no visitor IP address goes to Google Fonts.
 
-## Vercel
+## Railway
 
-`vercel.json` holds the redirects from old WordPress addresses, security headers and cache times. After a build, `node scripts/test-redirects.mjs` checks them.
-GitHub Pages ignores this file.
+`railway.json` sets the build, start command and health check (`/healthz`). Railway redeploys on every push to `main`, including the weekly post.
+`server/index.mjs` serves `dist/` and adds security headers and cache times. `server/redirects.mjs` holds the redirects from old WordPress addresses.
+Any address other than jmsgroup.jp is served with `noindex`, so the `*.up.railway.app` copy stays out of search results.
+`PUBLIC_*` variables are read at build time, so redeploy after changing one.
 
 ## Uptime
 
