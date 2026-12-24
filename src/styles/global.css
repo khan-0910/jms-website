@@ -398,8 +398,8 @@ a.card:hover .ph img { transform: scale(1.06); }
 .icard.big .body { padding: clamp(24px, 3vw, 44px); justify-content: center; }
 .icard.big h3 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 3vw, 2.9rem); line-height: 1; }
 .icard.big p { -webkit-line-clamp: 4; font-size: .98rem; }
-.insights-rss { margin-top: 30px; font-size: 13px; }
-.insights-rss a { color: var(--navy); }
+.insights-follow { margin-top: 30px; font-size: 13px; }
+.insights-follow a { color: var(--navy); }
 .post-hero { position: relative; background: var(--navy); color: #fff; padding: 180px 0 90px; overflow: hidden; }
 .post-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; }
 .post-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 42, 85, .55), var(--navy-deep)); }
