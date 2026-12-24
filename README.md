@@ -137,7 +137,9 @@ Bebas Neue and Poppins are served from this site, so no visitor IP address goes 
 
 ## Railway
 
-`railway.json` sets the build, start command and health check (`/healthz`). Railway redeploys on every push to `main`, including the weekly post.
+Test address: https://jms-website-production.up.railway.app (project `jms-website`, Singapore region).
+Railway runs `npm run build`, then `npm start`. These are set by hand in the service's Settings, because new Railway services ignore `railway.json`: health check path `/healthz`, region, domain (port 8080).
+Automatic redeploys on a push to `main` need Railway's GitHub app to have access to this repo. Without it, deploy by hand from Railway.
 `server/index.mjs` serves `dist/` and adds security headers and cache times. `server/redirects.mjs` holds the redirects from old WordPress addresses.
 Any address other than jmsgroup.jp is served with `noindex`, so the `*.up.railway.app` copy stays out of search results.
 `PUBLIC_*` variables are read at build time, so redeploy after changing one.
