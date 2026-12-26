@@ -1,0 +1,41 @@
+---
+// Cookie card with three answers of equal weight: accept all, accept necessary, reject all. Nothing is counted before an answer.
+// What each answer switches on is in src/scripts/analytics.ts; the details of each cookie sit under "Manage preferences".
+import { policyLive } from '../data/policy';
+type Cookie = { name: string; from: string; use: string; kept: string };
+const groups: { id: string; title: string; text: string; list: Cookie[] }[] = [
+  { id: 'necessary', title: 'Necessary', text: 'Remember your cookie choice and count visits to our articles, without names or IP addresses. If you switch this off, we only remember your choice.', list: [
+    { name: 'jms-consent', from: 'JMS Group', use: 'Remembers your cookie choice', kept: '6 months, then we ask again' },
+    { name: 'jms-visit', from: 'JMS Group', use: 'Counts a visit to an article, the country and the time spent reading it', kept: 'Until you close the tab' },
+  ] },
+  { id: 'analytics', title: 'Analytics', text: 'Help us to see how visitors use the whole website, so we can improve it.', list: [
+    { name: '_ga, _ga_*', from: 'Google Analytics', use: 'Tells one visit from another', kept: 'Up to 2 years' },
+  ] },
+];
+---
+<section class="consent" id="consent" aria-labelledby="consent-title" tabindex="-1" hidden>
+  <h2 id="consent-title">We value your privacy</h2>
+  <p>We use necessary cookies to run this website and count visits to our articles, without identifying you. With your consent, we also use analytics cookies to understand how visitors use the website. You can change your choice at any time under Cookie settings at the bottom of the page.{policyLive && <> Read our <a href="/privacy-policy/">Privacy Policy</a>.</>}</p>
+  <div class="consent-prefs" id="consent-prefs" hidden>
+    {groups.map((c) => (
+      <div class="consent-cat">
+        <div class="consent-row">
+          <h3 id={`cc-${c.id}`}>{c.title}</h3>
+          <input type="checkbox" role="switch" id={`consent-${c.id}`} aria-labelledby={`cc-${c.id}`} autocomplete="off" />
+        </div>
+        <p>{c.text}</p>
+        <details>
+          <summary>Cookie details</summary>
+          {c.list.map((k) => <dl><dt>{k.name}</dt><dd>{k.use}</dd><dd>Set by: {k.from}</dd><dd>Kept: {k.kept}</dd></dl>)}
+        </details>
+      </div>
+    ))}
+  </div>
+  <div class="consent-btns">
+    <button class="btn" type="button" data-consent="all">Accept all</button>
+    <button class="btn" type="button" data-consent="necessary">Accept necessary</button>
+    <button class="btn" type="button" data-consent="none">Reject all</button>
+    <button class="consent-more" type="button" data-consent-manage aria-expanded="false" aria-controls="consent-prefs">Manage preferences</button>
+    <button class="btn outline" type="button" data-consent="save" hidden>Save my choices</button>
+  </div>
+</section>

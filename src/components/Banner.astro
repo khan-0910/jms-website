@@ -1,22 +1,23 @@
 ---
-// Inner-page banner, matching the live site's sea/ship banners with breadcrumb and product search strip.
+// Inner-page banner: a photograph (see Photo.astro) with the page title, and the product search strip where asked for.
+import Photo from './Photo.astro';
 interface Props { title: string; red?: string; crumb: string; image: string; finder?: boolean }
 const { title, red, crumb, image, finder = false } = Astro.props;
 const countries = ['Japan', 'Korea', 'China', 'Europe'];
 ---
 <section class="banner">
-  <img class="bgimg" src={image} alt="" fetchpriority="high" />
+  <Photo name={image} class="bgimg" eager />
   <div class="wrap">
-    <h1 data-split="words">{title}{red && <> <span class="red">{red}</span></>}</h1>
-    <div class="crumbs" data-reveal><a href="/">Home</a><i></i><span>{crumb}</span></div>
+    <div class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span>{crumb}</span></div>
+    <h1>{title}{red && ` ${red}`}</h1>
   </div>
 </section>
 {finder && (
   <div class="finder wrap">
-    <form action="/products/" method="get" role="search" data-reveal>
+    <form action="/products/" method="get" role="search">
       <label>Products<input name="q" placeholder="Ex: Pumps, Air Compressor, Etc" /></label>
       <label>Country<select name="country"><option value="">Select country</option>{countries.map((c) => <option>{c}</option>)}</select></label>
-      <button type="submit">SEARCH</button>
+      <button class="btn red" type="submit">Search</button>
     </form>
   </div>
 )}

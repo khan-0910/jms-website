@@ -8,13 +8,13 @@ import '@fontsource/poppins/latin-ext-400.css';
 import '../styles/global.css';
 import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 import { policyLive } from '../data/policy';
-import Arrow from '../components/Arrow.astro';
+import CookieChoice from '../components/CookieChoice.astro';
 import { nav } from '../data/site';
 import products from '../data/products.json';
-interface Props { title: string; description: string; overDark?: boolean; path?: string; image?: string }
-const { title, description, overDark = false, path = Astro.url.pathname, image = new URL('/images/2023/09/JmbBanImgOne.jpg', Astro.site).href } = Astro.props;
+interface Props { title: string; description: string; path?: string; image?: string }
+const { title, description, path = Astro.url.pathname, image = new URL('/images/2023/09/JmbBanImgOne.jpg', Astro.site).href } = Astro.props;
 // Analytics IDs come from environment variables, so previews never send data to the real property.
-// Production (Railway): PUBLIC_GA4_ID=G-GNJWX60WF8, later PUBLIC_GTM_ID once the container exists (GTM then replaces gtag).
+// Production (Railway): PUBLIC_GA4_ID=the G- number of JMS's own property, later PUBLIC_GTM_ID once the container exists (GTM then replaces gtag).
 const GA4 = import.meta.env.PUBLIC_GA4_ID || '';
 const GTM = import.meta.env.PUBLIC_GTM_ID || '';
 const consentOn = Boolean(GA4 || GTM || import.meta.env.PUBLIC_CONSENT_PREVIEW === '1');
@@ -27,7 +27,7 @@ const footProducts = products.filter((p) => p.slug !== 'winches-2').sort((a, b) 
 const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(Bwts|Igs|Omd|Ows|Stp|Fwg|Mgps|Iccp)\b/g, (w) => w.toUpperCase());
 ---
 <!doctype html>
-<html lang="en" class={overDark ? 'over-dark' : undefined}>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,11 +41,6 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
   <meta name="theme-color" content="#143d75" />
   <link rel="icon" href="/images/2023/05/jmsLogo.png" />
   <link rel="preload" as="font" type="font/woff2" href={bebas} crossorigin />
-  <script is:inline>
-    // Hide-before-animate only while JS is running; if motion fails to start, show everything.
-    document.documentElement.classList.add('js');
-    setTimeout(function () { if (!document.documentElement.classList.contains('m-ready')) document.documentElement.classList.remove('js'); }, 2500);
-  </script>
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Organization', name: 'JMS Group (Japan Marine Group)',
     url: 'https://jmsgroup.jp/', logo: 'https://jmsgroup.jp/images/2023/05/JMSGroupLogo.png', email: 'sales@jmsgroup.jp',
@@ -65,69 +60,46 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="bar">
+    <div class="wrap">
       <a class="logo" href="/" aria-label="JMS Group home">
-        <img class="lg-color" src="/images/2023/05/JMSGroupLogo.png" alt="Japan Marine Group" width="500" height="364" />
         <img class="lg-white" src="/images/2023/05/jmsLogo.png" alt="" width="150" height="110" />
+        <img class="lg-color" src="/images/2023/05/JMSGroupLogo.png" alt="" width="500" height="364" />
       </a>
-      <div class="head-actions">
-        <a class="btn" href="/products/">Products <Arrow /></a>
-        <button class="menu-btn" aria-expanded="false" aria-controls="menu">MENU <span class="lines"><i></i><i></i></span></button>
-      </div>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <nav id="menu" aria-label="Main">{nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
     </div>
   </header>
-
-  <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Site menu">
-    <button class="close">CLOSE <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2" /></svg></button>
-    <nav aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}><span>{n.label}</span></a>)}
-    </nav>
-    <aside>
-      <h3>Ready to begin? Contact us</h3>
-      <div><a class="btn red" href="/enquire/">Enquire now <Arrow /></a></div>
-      <div><h4>Sales enquiry</h4><a href="tel:+6563385938">+65-63385938</a></div>
-      <div><h4>Email us</h4><a href="mailto:sales@jmsgroup.jp">sales@jmsgroup.jp</a></div>
-    </aside>
-  </div>
 
   <main id="main"><slot /></main>
 
   <footer class="site-footer">
-    <div class="foot-cta">
+    {path !== '/' && <div class="foot-cta">
       <div class="wrap">
-        <div><h2 data-split="words">Ready to begin? <span class="red">Contact us</span></h2><a class="btn red" href="/enquire/">Enquire now <Arrow /></a></div>
-        <div><h4>Sales enquiry</h4><a href="tel:+6563385938">+65-63385938</a></div>
-        <div><h4>Email us</h4><a href="mailto:sales@jmsgroup.jp">sales@jmsgroup.jp</a></div>
+        <h2>Ready to begin? Contact us</h2>
+        <div class="acts"><a class="btn red" href="/enquire/">Enquire now</a><a class="btn outline" href="tel:+6563385938">Call +65 6338 5938</a></div>
       </div>
+    </div>}
+    <div class="wrap">
+      <div class="foot-in">
+        <div>
+          <img src="/images/2023/05/jmsLogo.png" alt="Japan Marine Group" width="150" height="110" loading="lazy" />
+          <p>ISO 9001:2015 certified supplier of OEM marine spares from Japan, Korea, China and Europe.</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul><li><a href="tel:+6563385938">+65 6338 5938</a></li><li><a href="mailto:sales@jmsgroup.jp">sales@jmsgroup.jp</a></li><li><a href="https://www.linkedin.com/company/japan-marine-s-pte-ltd/" rel="noopener">LinkedIn</a></li></ul>
+        </div>
+        <div>
+          <h2>Pages</h2>
+          <ul class="foot-pages">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </div>
+      </div>
+      <h2>Equipment</h2>
+      <ul class="foot-products">{footProducts.map((p) => <li><a href={`/product/${p.slug}/`}>{titleCase(p.title)}</a></li>)}</ul>
+      <div class="foot-end"><span>Copyright © {new Date().getFullYear()} JMS Group. All rights reserved.</span><span class="foot-links">{policyLive && <a href="/privacy-policy/">Privacy Policy</a>}{consentOn && <a href="#" data-cookie-settings>Cookie settings</a>}<a href="/our-locations/">Offices in 15 locations</a></span></div>
     </div>
-    <div class="wrap foot-main">
-      <div>
-        <h5>Find the products</h5>
-        <ul class="foot-products">{footProducts.map((p) => <li><a href={`/product/${p.slug}/`}>{titleCase(p.title)}</a></li>)}</ul>
-      </div>
-      <div>
-        <h5>Menu</h5>
-        <ul class="foot-menu">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
-      </div>
-      <div>
-        <h5>Follow us</h5>
-        <a class="social" href="https://www.linkedin.com/company/japan-marine-s-pte-ltd/" rel="noopener" aria-label="JMS Group on LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z" /></svg>
-        </a>
-        <p style="margin-top:18px">ISO 9001:2015 certified supplier of OEM marine spares from Japan, Korea, China and Europe.</p>
-      </div>
-    </div>
-    <div class="foot-bottom"><div class="wrap"><span>Copyright © {new Date().getFullYear()} JMS Group. All rights reserved.</span><span class="foot-links">{policyLive && <a href="/privacy/">Privacy and cookies</a>}{consentOn && <a href="#" data-cookie-settings>Cookie settings</a>}<a href="/our-locations/">Offices in 15 locations</a></span></div></div>
   </footer>
-  {consentOn && (
-    <div class="consent" id="consent" role="dialog" aria-label="Cookie choice" aria-live="polite" hidden>
-      <p><b>We value your privacy</b> We use optional cookies to understand how visitors use our website and to improve it. They stay off unless you accept, and you can change your choice any time under Cookie settings.{policyLive && <> <a href="/privacy/">Privacy and cookies</a></>}</p>
-      <div class="consent-btns">
-        <button class="btn red" type="button" data-consent="granted">Accept</button>
-        <button class="btn outline" type="button" data-consent="denied">Reject</button>
-      </div>
-    </div>
-  )}
+  {consentOn && <CookieChoice />}
   <script>
     // One unconditional script: conditional <script> tags shift Astro's script numbering and can load the wrong file.
     import '../scripts/motion.ts';

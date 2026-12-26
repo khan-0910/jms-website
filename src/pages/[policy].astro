@@ -2,16 +2,25 @@
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import { policy, policyApproved, policyLive } from '../data/policy';
-import { fmtDate } from '../data/insights';
 export function getStaticPaths() {
-  return policyLive ? [{ params: { policy: 'privacy' } }] : [];
+  return policyLive ? [{ params: { policy: 'privacy-policy' } }] : [];
 }
 const Content = policy.Content;
+const sections = policy.getHeadings().filter((h: { depth: number }) => h.depth === 2);
+const updated = new Date(policy.frontmatter.updated);
+const longDate = updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title="Privacy and cookies" description="How JMS Group handles enquiry details, cookies and website analytics, and how to change your choices.">
-  <Banner title="Privacy and" red="cookies" crumb="Privacy" image="/theme/AboutBanImg.jpg" />
-  <section class="section"><div class="wrap">
-    <p class="policy-date">{policyApproved ? 'Last updated' : 'Draft, not published'}: {fmtDate(new Date(policy.frontmatter.updated))}</p>
-    <div class="prose"><Content /></div>
-  </div></section>
+<Base title="Privacy Policy" description="What personal information JMS Group collects through this website, how it is used, and the choices you have.">
+  <Banner title="Privacy" red="Policy" crumb="Privacy Policy" image="fog-carrier" />
+  <section class="section">
+    <div class="wrap policy">
+      <nav class="policy-toc" aria-label="Sections of this policy">
+        <ol>{sections.map((s: { slug: string; text: string }) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ol>
+      </nav>
+      <div class="prose policy-body">
+        <p class="policy-date">Last updated <time datetime={updated.toISOString().slice(0, 10)}>{longDate}</time>{!policyApproved && ' (draft for JMS approval, not published)'}</p>
+        <Content />
+      </div>
+    </div>
+  </section>
 </Base>

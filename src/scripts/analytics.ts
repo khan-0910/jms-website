@@ -8,14 +8,26 @@ declare global { interface Window { dataLayer: unknown[]; gtag: (...a: unknown[]
 const KEY = 'jms-consent';
 const tags: Tags = window.__jmsTags || {};
 const live = Boolean(tags.ga || tags.gtm);
-let granted = false;
+// The three answers on the cookie card:
+//   all       = our own article visit counts + Google Analytics
+//   necessary = our own article visit counts only (no names, no IP addresses, nothing sent to anyone else)
+//   none      = nothing is counted; only the answer itself is remembered
+type Choice = 'all' | 'necessary' | 'none';
+let choice: Choice = 'none';
+let granted = false; // Google Analytics allowed: only with "all"
 const visits = document.querySelector('[data-article]') ? import('./visits.ts') : null; // our own article figures for /admin
 
-const stored = (): 'granted' | 'denied' | null => {
-  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.v === 1 ? v.analytics : null; } catch { return null; }
+const ASK_AGAIN = 182 * 864e5; // a choice, yes or no, stands for 6 months; then the card asks again
+const stored = (): Choice | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!v || !(Date.now() - Date.parse(v.ts) < ASK_AGAIN)) return null;
+    if (v.v === 1) return v.analytics === 'granted' ? 'all' : 'none'; // answers given on the earlier two-button card
+    return ['all', 'necessary', 'none'].includes(v.choice) ? v.choice : null;
+  } catch { return null; }
 };
-const save = (analytics: 'granted' | 'denied') => {
-  try { localStorage.setItem(KEY, JSON.stringify({ v: 1, analytics, ts: new Date().toISOString() })); } catch { /* private mode */ }
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify({ v: 2, choice, ts: new Date().toISOString() })); } catch { /* private mode */ }
 };
 
 /* ---------- content group from the URL, as in the event spec ---------- */
@@ -55,11 +67,12 @@ function serviceView() {
   track('service_view', { service_name: service, service_type: product ? 'product' : 'service' });
 }
 
-function setConsent(analytics: 'granted' | 'denied', persist = true) {
-  granted = analytics === 'granted';
-  if (persist) save(analytics);
-  window.gtag('consent', 'update', { analytics_storage: analytics });
-  visits?.then((v) => (granted ? v.start() : v.stop()));
+function setConsent(c: Choice, persist = true) {
+  choice = c;
+  granted = c === 'all';
+  if (persist) save();
+  window.gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
+  visits?.then((v) => (choice === 'none' ? v.stop() : v.start()));
   if (granted) { loadTags(); serviceView(); }
   else {
     // withdrawing consent: remove GA cookies already set on this domain
@@ -77,7 +90,7 @@ export function track(event: string, params: Record<string, string> = {}) {
   else window.gtag('event', event, params);
 }
 
-const where = (el: Element) => (el.closest('.site-header') ? 'header' : el.closest('.menu') ? 'menu' : el.closest('.site-footer') ? 'footer' : 'body');
+const where = (el: Element) => (el.closest('.open .site-header nav') ? 'menu' : el.closest('.site-header') ? 'header' : el.closest('.site-footer') ? 'footer' : 'body');
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('a');
   if (!a) return;
@@ -100,16 +113,36 @@ if (form) {
   });
 }
 
-/* ---------- banner ---------- */
-const banner = document.getElementById('consent');
-const show = (on: boolean) => { if (!banner) return; banner.hidden = !on; if (on) banner.querySelector<HTMLButtonElement>('[data-consent="granted"]')?.focus({ preventScroll: true }); };
-banner?.addEventListener('click', (e) => {
-  const v = (e.target as Element).closest<HTMLElement>('[data-consent]')?.dataset.consent as 'granted' | 'denied' | undefined;
-  if (!v) return;
-  setConsent(v);
+/* ---------- cookie card (src/components/CookieChoice.astro) ---------- */
+const card = document.getElementById('consent');
+const prefs = document.getElementById('consent-prefs');
+const own = document.getElementById('consent-necessary') as HTMLInputElement | null;
+const google = document.getElementById('consent-analytics') as HTMLInputElement | null;
+const manage = card?.querySelector<HTMLButtonElement>('[data-consent-manage]');
+const saveBtn = card?.querySelector<HTMLButtonElement>('[data-consent="save"]');
+function openPrefs(on: boolean) {
+  if (!prefs || !manage || !saveBtn) return;
+  prefs.hidden = !on; manage.hidden = on; saveBtn.hidden = !on;
+  manage.setAttribute('aria-expanded', String(on));
+}
+// "Analytics" includes the necessary cookies, so the two switches always match one of the three answers
+google?.addEventListener('change', () => { if (google.checked && own) own.checked = true; });
+own?.addEventListener('change', () => { if (!own.checked && google) google.checked = false; });
+function show(on: boolean) { if (card) card.hidden = !on; }
+card?.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('button');
+  if (!b) return;
+  if (b === manage) { openPrefs(true); own?.focus(); return; }
+  setConsent(b.dataset.consent === 'save' ? (google?.checked ? 'all' : own?.checked ? 'necessary' : 'none') : b.dataset.consent as Choice);
   show(false);
 });
-document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); show(true); }));
+// "Cookie settings" in the footer opens the card on the preferences, showing the choice in force
+document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (own) own.checked = choice !== 'none';
+  if (google) google.checked = granted;
+  openPrefs(true); show(true); card?.focus({ preventScroll: true });
+}));
 
 const prior = stored();
 if (prior) setConsent(prior, false);

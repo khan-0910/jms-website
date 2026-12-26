@@ -1,4 +1,4 @@
-// Time spent on an article, sent to our own server (server/visits.mjs). Runs only after Accept on the cookie card.
+// Time spent on an article, sent to our own server (server/visits.mjs). Runs after "Accept all" or "Accept necessary" on the cookie card.
 // The random visit id lives in this tab's sessionStorage, so a refresh is the same visit and closing the tab forgets it.
 const slug = document.querySelector<HTMLElement>('[data-article]')!.dataset.article!;
 const KEY = `jms-visit:${slug}`;

@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Banner from '../../components/Banner.astro';
-import Arrow from '../../components/Arrow.astro';
 import products from '../../data/products.json';
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -26,24 +25,24 @@ const related =products.filter((x) => x.slug !== p.slug && x.category.some((c) =
 ---
 <Base title={`${name} spare parts`} description={`${name} spare parts and equipment from ${total} brands across ${origins}. Request a quote from JMS Group.`}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
-  <Banner title={p.title} crumb="Products" image="/theme/AboutBanImg.jpg" />
+  <Banner title={p.title} crumb="Products" image="engine-green" />
   <section class="section">
     <div class="wrap split" style="align-items:start">
       <div>
-        <div class="eyebrow" data-reveal>OEM &amp; genuine spares</div>
-        <h2 class="sec-title" data-split="words">Brands we <span class="red">supply</span></h2>
-        <p class="lead" data-reveal>{total} brands across {origins}. Send us the maker, model and part numbers and we reply with availability and pricing.</p>
+        <div class="eyebrow">OEM &amp; genuine spares</div>
+        <h2 class="sec-title">Brands we supply</h2>
+        <p class="lead">{total} brands across {origins}. Send us the maker, model and part numbers and we reply with availability and pricing.</p>
         {p.brands_by_country.map((c) => (
-          <div class="brand-block" data-reveal><h3>{flag[c.country] && <img src={`/theme/${flag[c.country]}`} alt="" />}{c.country}</h3><ul class="pill-list">{c.brands.map((b) => <li>{b}</li>)}</ul></div>
+          <div class="brand-block"><h3>{flag[c.country] && <img src={`/theme/${flag[c.country]}`} alt="" />}{c.country}</h3><ul class="pill-list">{c.brands.map((b) => <li>{b}</li>)}</ul></div>
         ))}
-        <p style="margin-top:28px" data-reveal><a class="btn red" href={`/enquire/?product=${encodeURIComponent(p.title)}`}>Request a quote <Arrow /></a></p>
+        <p style="margin-top:28px"><a class="btn red" href={`/enquire/?product=${encodeURIComponent(p.title)}`}>Request a quote</a></p>
       </div>
-      <div class="prod-pic" data-img-reveal><img src={img(p.image)} alt={p.title} /></div>
+      <div class="prod-pic"><img src={img(p.image)} alt={p.title} /></div>
     </div>
   </section>
   {related.length > 0 && (
-    <section class="section soft"><div class="wrap"><h2 class="sec-title" data-split="words">Related <span class="red">equipment</span></h2>
-      <div class="cards" style="margin-top:28px">{related.map((r) => <a class="card" href={`/product/${r.slug}/`} data-reveal><div class="ph"><img src={img(r.image)} alt={r.title} sizes="(max-width: 640px) 92vw, 320px" loading="lazy" /><span class="tag">Show more</span></div><div class="body"><div class="lbl">Product name</div><h3>{r.title}</h3></div></a>)}</div>
+    <section class="section soft"><div class="wrap"><h2 class="sec-title">Related equipment</h2>
+      <div class="cards" style="margin-top:28px">{related.map((r) => <a class="card" href={`/product/${r.slug}/`}><div class="ph"><img src={img(r.image)} alt={r.title} sizes="(max-width: 640px) 92vw, 320px" loading="lazy" /><span class="tag">Show more</span></div><div class="body"><div class="lbl">Product name</div><h3>{r.title}</h3></div></a>)}</div>
     </div></section>
   )}
 </Base>

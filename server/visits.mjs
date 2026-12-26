@@ -1,5 +1,5 @@
 // Counts visits to articles: which article, which day, which country, and how long it was open.
-// The page sends this only after the visitor accepts optional cookies (src/scripts/visits.ts).
+// The page sends this only after the visitor chooses "Accept all" or "Accept necessary" (src/scripts/visits.ts).
 // The visitor's IP address is used once, in memory, to look up the country. It is never stored or logged.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

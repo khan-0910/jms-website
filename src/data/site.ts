@@ -9,6 +9,7 @@ export const nav = [
   { label: 'Our Bankers', href: '/bankers/' },
   { label: 'Our Locations', href: '/our-locations/' },
   { label: 'Insights', href: '/insights/' },
+  { label: 'Enquire', href: '/enquire/' },
 ];
 
 export const stats = [
@@ -96,3 +97,22 @@ export const bankers = [
 export const maemRange = ['Separators', 'Low pressure oil pumps & centrifugal water pumps', 'Fresh water generators', 'Self-cleaning filters', 'UV sterilizers', 'Rehardening filters', 'Steam/oil heat exchangers', 'Tank cleaners', 'Compressors (coming soon)'];
 
 export const repairServices = ['Riding squads, afloat repairs', 'Engine repairs & component reconditioning', 'Fuel pump, injector & governor services', 'In-situ machining and laser alignment', 'Pump & auxiliary equipment repairs', 'Steel & aluminium fabrication and construction', 'Deck machinery, hydraulic & HVAC services', 'Transmission & propulsion systems', 'Turbocharger repairs', 'Boiler inspection, survey & condition assessment', 'Industrial plant maintenance', 'Automation, instrumentation & calibration', 'Motor rewinding & vibration analysis', 'Gas-free & fire-free certification', 'Accommodation refurbishment', 'Cargo tank cleaning & demucking', 'Cargo hold cleaning & painting', 'Servicing & certification of LSA, FFE & CO2 systems', 'Load testing of cargo gear and LSA', 'Thickness measurement (UTM) and NDT tests', 'Marine electronics, bridge equipment & radio survey', 'Magnetic compass calibration', 'In-water survey (IWS) and underwater repairs by class-approved divers'];
+
+// The office list on the home page: main number, and the time zone for the local clock.
+export const officeClocks = [
+  { country: 'Japan', city: 'Tokyo', phone: '+81 3 6801 6785', zone: 'Asia/Tokyo' },
+  { country: 'Singapore', city: 'Singapore', phone: '+65 6338 5938', zone: 'Asia/Singapore' },
+  { country: 'Korea', city: 'Ulsan', phone: '+82 70 4601 2004', zone: 'Asia/Seoul' },
+  { country: 'China', city: 'Langfang', phone: '+86 183 1115 6997', zone: 'Asia/Shanghai' },
+  { country: 'India', city: 'Chennai', phone: '+91 44 4210 6185', zone: 'Asia/Kolkata' },
+  { country: 'India', city: 'Mumbai', phone: '+91 22 6236 0530', zone: 'Asia/Kolkata' },
+  { country: 'Bangladesh', city: 'Dhaka', phone: '+880 1714 028045', zone: 'Asia/Dhaka' },
+  { country: 'UAE', city: 'Dubai', phone: '+971 50 720 1083', zone: 'Asia/Dubai' },
+  { country: 'Greece', city: 'Athens', phone: '+30 21 0581 9454', zone: 'Europe/Athens' },
+  { country: 'Türkiye', city: 'Istanbul', phone: '+90 549 236 2928', zone: 'Europe/Istanbul' },
+  { country: 'Philippines', city: 'Makati', phone: '+63 969 481 9583', zone: 'Asia/Manila' },
+  { country: 'Indonesia', city: 'Batam', phone: '+62 821 7185 2667', zone: 'Asia/Jakarta' },
+  { country: 'Norway', city: 'Moss', phone: '+47 923 44969', zone: 'Europe/Oslo' },
+  { country: 'Poland', city: 'Łódź', phone: '+48 664 057 128', zone: 'Europe/Warsaw' },
+  { country: 'United Kingdom', city: 'Aberdeen', phone: '+44 7459 068595', zone: 'Europe/London' },
+];

@@ -1,15 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
-import Arrow from '../components/Arrow.astro';
+import { policyLive } from '../data/policy';
 ---
 <Base title="Enquire Now" description="Request a quote for marine spare parts and equipment from JMS Group. Tell us the equipment, maker and part numbers.">
-  <Banner title="Drop Anchor" red="Raise Questions" crumb="Enquire now" image="/theme/ContactBanImgBg.jpg" />
+  <Banner title="Drop Anchor" red="Raise Questions" crumb="Enquire now" image="bridge-day" />
   <section class="section">
     <div class="wrap split" style="align-items:start">
       <div style="grid-column:1/-1;max-width:760px">
-        <h2 class="sec-title" data-split="words">Enquire <span class="red">now</span></h2>
-        <p class="lead" data-reveal>Send the equipment, maker, model and part numbers. Our sales team replies with availability and pricing.</p>
+        <h2 class="sec-title">Enquire now</h2>
+        <p class="lead">Send the equipment, maker, model and part numbers. Our sales team replies with availability and pricing.</p>
       </div>
       <form class="form" id="enquiry" method="post" action="/api/enquiry">
         <input type="hidden" name="started" id="started" />
@@ -28,8 +28,8 @@ import Arrow from '../components/Arrow.astro';
         </div>
         <label>Message — maker, model, part numbers, vessel, port<textarea name="message" required></textarea></label>
         <label>Attachment (optional, PDF/Excel/image, max 4 MB)<input type="file" name="file" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png" /></label>
-        <p style="font-size:.8rem;color:var(--muted);margin:0">We use your details only to answer this enquiry. Attachments are emailed to our sales team and are not stored on the website.</p>
-        <button class="btn red" type="submit" style="justify-self:start">Send enquiry <Arrow /></button>
+        <p style="font-size:.9rem;color:var(--muted);margin:0">We use your details only to answer this enquiry. Attachments are emailed to our sales team and are not stored on the website.{policyLive && <> See our <a href="/privacy-policy/">Privacy Policy</a>.</>}</p>
+        <button class="btn red" type="submit" style="justify-self:start">Send enquiry</button>
         <p id="status" role="status"></p>
       </form>
       <div class="office" style="position:sticky;top:120px">

@@ -1,27 +1,26 @@
 ---
 // Article page template. server/insights.mjs fills in the __words__ and the marked blocks. Never served as it is.
 import Base from '../../layouts/Base.astro';
-import Arrow from '../../components/Arrow.astro';
 ---
-<Base title="__title__" description="__summary__" path="/insights/__slug__/" image="__coverabs__" overDark>
+<Base title="__title__" description="__summary__" path="/insights/__slug__/" image="__coverabs__">
   <script is:inline type="application/ld+json" set:html="__ld__" />
   <section class="post-hero">
     <img class="bgimg" src="__cover__" srcset="__coverset__" sizes="100vw" alt="" fetchpriority="high" />
     <div class="wrap">
-      <div class="crumbs" data-reveal><a href="/">Home</a><i></i><a href="/insights/">Insights</a></div>
-      <p class="post-meta" data-reveal><time datetime="__date__">__datetext__</time> · __mins__ min read__topicsuffix__</p>
-      <h1 data-split="words">__title__</h1>
-      <p class="post-lede" data-reveal>__summary__</p>
+      <div class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">Insights</a></div>
+      <p class="post-meta"><time datetime="__date__">__datetext__</time> · __mins__ min read__topicsuffix__</p>
+      <h1>__title__</h1>
+      <p class="post-lede">__summary__</p>
     </div>
   </section>
   <article class="section post" data-article="__slug__">
     <div class="wrap post-wrap">
       <div class="prose">__body__</div>
       <aside class="post-side">
-        <div class="post-cta" data-reveal>
+        <div class="post-cta">
           <h4>Need spares or a service team?</h4>
           <p>OEM parts from Japan, Korea, China and Europe, delivered to your next port.</p>
-          <a class="btn red" href="/enquire/">Enquire now <Arrow /></a>
+          <a class="btn red" href="/enquire/">Enquire now</a>
         </div>
       </aside>
     </div>
@@ -29,7 +28,7 @@ import Arrow from '../../components/Arrow.astro';
   <Fragment set:html={"<!--insights:more-->"} />
   <section class="section soft">
     <div class="wrap">
-      <h2 class="sec-title" data-split="words">More <span class="red">insights</span></h2>
+      <h2 class="sec-title">More insights</h2>
       <div class="insights-grid">__cards__</div>
     </div>
   </section>

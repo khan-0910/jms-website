@@ -3,7 +3,7 @@
 interface Props { big?: boolean }
 const { big = false } = Astro.props;
 ---
-<a class:list={['icard', { big }]} href="/insights/__slug__/" data-reveal>
+<a class:list={['icard', { big }]} href="/insights/__slug__/">
   <div class="ph"><img src="__cover__" srcset="__coverset__" alt="" sizes={big ? '(max-width: 900px) 92vw, 720px' : '(max-width: 640px) 92vw, 420px'} loading="lazy" /></div>
   <div class="body">
     <span class="lbl"><time datetime="__date__">__datetext__</time>__topicsuffix__</span>

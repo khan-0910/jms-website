@@ -21,21 +21,19 @@ This PC's Windows application control blocks native build binaries, so `package.
 - Product catalogue with brand-origin filter and search; old `?country=182` links still work
 - Redirects for retired URLs (`/shop/`, `/sample-page/`, `/demohome/`, `/home-script/`, popups, `/product/shaft-generator/`)
 - Content and offices in `src/data/site.ts`, products in `src/data/products.json`, client logos in `src/data/clients.txt`
-- Look and layout copied from the live site: same fonts (Bebas Neue + Poppins), colours (navy `#143d75`, red `#ed2124`) and theme graphics (`public/theme/`, taken from the live Avada child theme)
+- Look: "design A". Same fonts (Bebas Neue + Poppins) and colours (navy `#143d75`, red `#ed2124`) as the old site, new layout. Shared styles in `src/styles/global.css`, the home page's own in `home.css`
+- Large photos in `public/images/photos/` (two sizes each, placed with `src/components/Photo.astro`). They are free-licence Unsplash photos, not JMS ships or staff; replace a file with the same name to swap one
+- `public/theme/` holds the flags and the old theme's graphics (most are no longer shown)
 
 ## Motion
 
-All in `src/scripts/motion.ts`, using GSAP + ScrollTrigger and Lenis (no React on the page).
+`src/scripts/motion.ts` runs on every page, `src/scripts/home.ts` on the home page only. GSAP + ScrollTrigger and Lenis, no React.
 
 - Lenis smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync
-- Home hero: scroll-driven like the live site. On desktop it pins, and each scroll brings in the next panel (white, red, navy), settling on a slide (Lenis Snap). Nothing changes on a timer. On phones the panels stack as normal sections.
+- Header: clear over the opening photo, white after it, hidden while scrolling down. Phone menu below 961 px (Escape closes it)
+- Home: scrolling moves through the "I" of "Innovation" onto the ship clip (a still picture shows until the Vimeo clip plays), equipment panels open on hover or tap, office clocks show local time
 - Hover prefetch (Astro `prefetch`) so the next page is already loaded when you click
-- Product propeller: turns with scroll; hovering a product name shows its photo in the hub
-- "Navigating beyond storms" marquee that speeds up and reverses with scroll velocity
-- Word-by-word heading reveals, count-up stats, image reveals and parallax on every page
-- Full-screen menu (Escape closes it, focus returns to the button)
-- The React Bits effects used (SplitText, CountUp, ScrollVelocity) are rewritten in plain GSAP so the site ships no React
-- `prefers-reduced-motion` turns all of it off; content is visible if JavaScript fails
+- `prefers-reduced-motion` turns the movement off; content is visible if JavaScript fails
 
 ## Enquiry form
 
@@ -74,7 +72,7 @@ The enquiry form, `/admin` and articles don't work on the preview, because Pages
 
 This follows the audit plan (Milestones 3–5): reuse the existing GA4 property, put it behind consent, and add GTM later.
 
-- **Nothing from Google loads until a visitor clicks Accept.** Consent Mode v2 defaults to "denied" in `<head>`, and a "Cookie settings" link in the footer lets visitors change their mind. Rejecting also clears `_ga` cookies.
+- **Nothing from Google loads until a visitor chooses "Accept all" (cookie card: `src/components/CookieChoice.astro`).** "Accept necessary" runs only our own article visit counts, "Reject all" counts nothing. Consent Mode v2 defaults to "denied" in `<head>`, and a "Cookie settings" link in the footer lets visitors change their mind. Leaving "Accept all" also clears `_ga` cookies.
 - **Tags are set by environment variables, so previews never send data to the real property.**
 
 | Variable | Where | Value |
@@ -106,7 +104,7 @@ JMS writes its own articles at **`/admin`** on the site. There is no automatic p
 - **Articles:** write or paste from Word, add photos, preview, save as a draft, publish, take off the site, delete. A later date publishes the article on that day (Japan time). The web address is fixed after the first publish.
 - **On the site:** the newest three are on the home page. All of them stay at `/insights/`, in `/insights/rss.xml` and in `/sitemap-insights.xml`.
 - **Links in articles** can only go to this site, an email address or a phone number. Links to other websites are removed when pasted (`server/safe-link.mjs`).
-- **Visitors:** visits, average time on the article and countries, per article and period. A visit is recorded only after the visitor accepts optional cookies. Each record is a random id, article, day, country and seconds. The IP address is used in memory to find the country and is never stored. Visits by a signed-in admin and by robots are left out.
+- **Visitors:** visits, average time on the article and countries, per article and period. A visit is recorded only after the visitor chooses "Accept all" or "Accept necessary". Each record is a random id, article, day, country and seconds. The IP address is used in memory to find the country and is never stored. Visits by a signed-in admin and by robots are left out.
 
 | File | What it does |
 | --- | --- |
@@ -123,7 +121,7 @@ Country data: `@ip-location-db/geo-whois-asn-country-mmdb` (CC0). Update the pac
 
 ## Privacy page
 
-`src/content/policy/privacy.md` is a draft and is git-ignored, because this repo is public. `npm run dev` shows it at `/privacy/`; builds leave it out.
+`src/content/policy/privacy.md` is a draft and is git-ignored, because this repo is public. `npm run dev` shows it at `/privacy-policy/`; builds leave it out.
 To publish after JMS's adviser approves it: fill in every item in [square brackets], remove the draft note, set `approved: true`, delete the
 `src/content/policy/` line from `.gitignore`, and commit. The footer and cookie banner links then appear by themselves.
 
