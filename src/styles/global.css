@@ -129,10 +129,6 @@ h1, h2 { text-wrap: balance; }
 .t-white .btn { --bg: #fff; box-shadow: inset 0 0 0 1px #d5dbe3; }
 .t-red .panel { background: var(--red); color: #fff; }
 .t-red .kicker, .t-red h2, .t-red .accent { color: #fff; }
-.t-navy .panel { background: var(--navy-deep); color: #d5e0ee; }
-.t-navy .kicker { color: #fff; }
-.t-navy h2 { color: var(--red); }
-.t-navy .accent { color: var(--red); }
 .rail, .rail-in, .dots { display: none; }
 .scroll-cue { position: absolute; left: calc(var(--gutter) + 2vw); bottom: 34px; display: flex; flex-direction: column; align-items: center; gap: 10px; font: 500 11px var(--body); letter-spacing: 2px; color: #fff; text-decoration: none; z-index: 3; }
 .scroll-cue .mouse { width: 24px; height: 38px; border: 2px solid #fff; border-radius: 14px; position: relative; }

@@ -8,7 +8,7 @@ export const config = { api: { bodyParser: false } };
 
 const MAX_FILE = 4 * 1024 * 1024; // server/index.mjs refuses bodies over 5 MB
 const ALLOWED = /\.(pdf|xls|xlsx|doc|docx|jpg|jpeg|png)$/i;
-const TYPES = ['Request a quote', 'General enquiry', 'Ship repair'];
+const TYPES = ['Request a quote', 'General enquiry'];
 const LIMITS = { name: 120, company: 160, email: 200, phone: 40, type: 40, product: 160, message: 5000 };
 
 function parse(req) {
