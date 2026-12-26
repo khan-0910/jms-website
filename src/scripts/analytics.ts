@@ -44,14 +44,15 @@ function loadTags() {
   document.head.append(s);
 }
 
-/* ---------- service_view: once per page, on product pages ---------- */
+/* ---------- service_view: once per page, on pages that describe something JMS supplies or does ---------- */
 let viewed = false;
 function serviceView() {
   if (viewed) return;
   const product = path.match(/^\/product\/([^/]+)/)?.[1];
-  if (!product) return;
+  const service = product || (path.startsWith('/collaboration') ? 'ship-repair' : '');
+  if (!service) return;
   viewed = true;
-  track('service_view', { service_name: product, service_type: 'product' });
+  track('service_view', { service_name: service, service_type: product ? 'product' : 'service' });
 }
 
 function setConsent(analytics: 'granted' | 'denied', persist = true) {

@@ -149,5 +149,5 @@ Set the repo variable `UPTIME_URL` to watch another address.
 
 ## Extra analytics events
 
-`service_view` (product pages, once per page) and `brochure_download` (links to PDF, Office or ZIP files). Both wait for consent.
+`service_view` (product pages and ship repair, once per page) and `brochure_download` (links to PDF, Office or ZIP files). Both wait for consent.
 GA4's enhanced measurement also records `file_download`, so report on one of the two, not both.
