@@ -13,6 +13,12 @@ const areas = [
   { name: 'Deck', photo: 'over-containers', links: [['winches', 'Winches'], ['anchors-chains', 'Anchors and chains'], ['cranes', 'Cranes'], ['hatch-cover', 'Hatch covers'], ['davit', 'Davits'], ['life-boat', 'Lifeboats']] },
   { name: 'Hull and propulsion', photo: 'propeller-hand', links: [['steering-gear-rudder-stock', 'Steering gear'], ['mgps-iccp', 'MGPS and ICCP'], ['bwts', 'Ballast water treatment'], ['ows', 'Oily water separators']] },
 ];
+const promises = [
+  { kicker: 'In the domain of services', title: 'Our network is seamless', photo: 'port-top', link: ['/about-us/', 'Dive in'],
+    text: "By docking both the marine and industrial industries, we deliver top-tier maritime spares to customers worldwide. Partnered with leading experts, we are the one-stop shop for customers' purchase needs for Japan, Korea, China and European spare parts." },
+  { kicker: 'In the realm of products', title: 'Ethical practice is our way of life', photo: 'engine-green', link: ['/products/', 'Products'],
+    text: 'Being the epitome of reliability: a dependable supply chain network, hassle-free transactions with partnered banks, choice of port delivery, and expert installations and services offer matchless performance and endurance on the waves.' },
+];
 const kinds = products.length - 1; // "Winches" is listed twice
 const flags = [['Japan', 'japan'], ['Korea', 'korea'], ['China', 'china'], ['Europe', 'europe']];
 const numbers = [['25', '+', 'years in the marine industry'], ['100K', '', 'parts and equipment'], ['600', '+', 'happy customers'], ['7K', '', 'ships served']];
@@ -71,15 +77,28 @@ const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.
   </section>
 
   <section class="world"><div class="wrap">
-    <div class="wl">
+    <div class="world-head">
       <h2>Offices in {officeClocks.length} locations</h2>
       <p>Call the office nearest your port, from Tokyo to Aberdeen. Times shown are local.</p>
-      <Photo name="port-top" alt="Container ship at a terminal, seen from above" sizes="(max-width: 960px) 100vw, 40vw" />
     </div>
-    <div>
-      {officeClocks.map((o) => <a class="place" href={`tel:${o.phone.replace(/ /g, '')}`}><time data-z={o.zone}></time><b>{o.country}</b><span>{o.city}</span><span>{o.phone}</span></a>)}
+    <div class="places">
+      {officeClocks.map((o) => <a class="place" href={`tel:${o.phone.replace(/ /g, '')}`}><span><b>{o.country}</b><time data-z={o.zone}></time></span><span><span>{o.city}</span><span>{o.phone}</span></span></a>)}
     </div>
   </div></section>
+
+  <section class="promises" aria-label="How we work">
+    {promises.map((p) => (
+      <div class="promise">
+        <Photo name={p.photo} sizes="(max-width: 960px) 100vw, 50vw" />
+        <div class="in">
+          <p>{p.kicker}</p>
+          <h2>{p.title}</h2>
+          <p>{p.text}</p>
+          <a class="go" href={p.link[0]}>{p.link[1]} <svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" /></svg></a>
+        </div>
+      </div>
+    ))}
+  </section>
 
   <section class="clients wrap">
     <h2>Trusted by shipowners<br />and managers</h2>
@@ -102,7 +121,7 @@ const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.
     <div class="wrap">
       <h2>Tell us what your ship needs</h2>
       <div class="row">
-        <p>Send the equipment, maker, model and part numbers. Our sales team replies with availability and pricing.</p>
+        <p>Contact us for more information.</p>
         <div class="acts"><a class="btn red" href="/enquire/">Request a quote</a><a class="btn" href="tel:+6563385938">Call +65 6338 5938</a></div>
       </div>
     </div>

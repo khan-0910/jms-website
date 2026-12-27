@@ -22,14 +22,15 @@ areas.forEach((a) => {
   a.addEventListener('pointerenter', () => { if (hover.matches) openArea(a); });
 });
 
-/* The ship clip. A still shows first; the clip fades in only once it is really playing, so it is never blank. */
+/* The ship clip. A still shows first; the clip fades in only once it is really playing, so it is never blank.
+   Vimeo's own choice stays at 720p on laptops, so ask for 1080p, the largest there is; phones keep the lighter automatic choice. */
 const sea = $('.sea'), hold = $<HTMLButtonElement>('.hold');
 if (!reduce) new IntersectionObserver((e, o) => {
   if (!e[0].isIntersecting) return;
   o.disconnect();
   const f = document.createElement('iframe');
   const say = (method: string, value?: string) => f.contentWindow?.postMessage(JSON.stringify({ method, value }), 'https://player.vimeo.com');
-  Object.assign(f, { title: 'Container ship at sea', allow: 'autoplay', tabIndex: -1, src: 'https://player.vimeo.com/video/864263659?h=f319789c4e&background=1&autoplay=1&loop=1&muted=1&dnt=1' });
+  Object.assign(f, { title: 'Container ship at sea', allow: 'autoplay', tabIndex: -1, src: 'https://player.vimeo.com/video/864263659?h=f319789c4e&background=1&autoplay=1&loop=1&muted=1&dnt=1' + (matchMedia('(min-width: 961px)').matches ? '&quality=1080p' : '') });
   addEventListener('message', (ev) => {
     if (ev.origin !== 'https://player.vimeo.com' || ev.source !== f.contentWindow) return;
     let d = ev.data; try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch { return; }
