@@ -121,9 +121,8 @@ Country data: `@ip-location-db/geo-whois-asn-country-mmdb` (CC0). Update the pac
 
 ## Privacy page
 
-`src/content/policy/privacy.md` is a draft and is git-ignored, because this repo is public. `npm run dev` shows it at `/privacy-policy/`; builds leave it out.
-To publish after JMS's adviser approves it: fill in every item in [square brackets], remove the draft note, set `approved: true`, delete the
-`src/content/policy/` line from `.gitignore`, and commit. The footer and cookie banner links then appear by themselves.
+The text is `src/content/policy/privacy.md`, published on 27 December 2026. After changing it, update the date at the top of the file.
+`approved: false` takes the page and all its links off the site again.
 
 ## Images and fonts
 
