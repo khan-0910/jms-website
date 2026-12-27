@@ -21,7 +21,7 @@ import { stats, certificates } from '../data/site';
 
   <section class="stats-band">
     <div class="wrap"><div class="stats">
-      {stats.map((s) => <div class="stat"><b data-count={s.value}>{s.value}</b><span>{s.label}</span></div>)}
+      {stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
     </div></div>
   </section>
 
@@ -41,10 +41,11 @@ import { stats, certificates } from '../data/site';
     </div>
   </section>
 
-  <section class="section soft">
+  <section class="certs">
     <div class="wrap">
-      <h2 class="sec-title">Certifications</h2>
-      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 260px" loading="lazy" />)}</div>
+      <h2>Certifications</h2>
+      <p>JMS is an ISO 9001:2015 certified OEM spare parts supplier. Our certifications help customers understand our commitment to safety and standards. We are known for our regulatory compliance and staying up to date with the industry, achieving certifications from reputed third-party bodies to vouch for our standards.</p>
+      <div class="sheets">{certificates.map((c) => <a href={c.image} target="_blank" rel="noopener"><img src={c.image} alt={`Certificate: ${c.name}`} sizes="(max-width: 700px) 44vw, (max-width: 1100px) 29vw, 210px" loading="lazy" /></a>)}</div>
     </div>
   </section>
 </Base>

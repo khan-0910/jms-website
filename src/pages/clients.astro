@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
-import { certificates } from '../data/site';
 import raw from '../data/clients.txt?raw';
 // each line of clients.txt: image path | company name
 const logos = raw.trim().split('\n').map((l) => l.split('|').map((x) => x.trim()));
@@ -15,12 +14,6 @@ const logos = raw.trim().split('\n').map((l) => l.split('|').map((x) => x.trim()
         <p class="lead">Strong relationships across the marine industry, built on procurement expertise, reliable distribution and customer satisfaction.</p>
       </div>
       <div class="logo-grid">{logos.map(([src, name]) => <div><img src={src} alt={name} loading="lazy" /></div>)}</div>
-    </div>
-  </section>
-  <section class="section soft">
-    <div class="wrap">
-      <h2 class="sec-title">Certifications</h2>
-      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 260px" loading="lazy" />)}</div>
     </div>
   </section>
 </Base>

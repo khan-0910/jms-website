@@ -19,13 +19,14 @@ export const stats = [
   { value: '7K', label: 'Ships served' },
 ];
 
+// shown at the bottom of About us
 export const certificates = [
-  '/images/2023/05/certficate-img1.jpg',
-  '/images/2023/05/certficate-img2.jpg',
-  '/images/2023/05/certficate-img3.jpg',
-  '/images/2023/05/certficate-img4.jpg',
-  '/images/2024/06/certficate-img5.jpg',
-  '/images/2025/09/certficate-img6.jpg',
+  { image: '/images/2023/05/certficate-img2.jpg', name: 'Japan Marine (S) Pte Ltd, ISO 9001:2015 by DNV' },
+  { image: '/images/2023/05/certficate-img4.jpg', name: 'J M Solutions Pte Ltd, ISO 9001:2015 by DNV' },
+  { image: '/images/2024/06/certficate-img5.jpg', name: 'Japan Marine Solutions KK, ISO 9001:2015 by DNV' },
+  { image: '/images/2023/05/certficate-img1.jpg', name: 'Japan Marine Spares Pvt Ltd, ISO 9001:2015 by DNV' },
+  { image: '/images/2023/05/certficate-img3.jpg', name: 'J.M. Solutions FZE, ISO 9001:2015 by DNV' },
+  { image: '/images/2025/09/certficate-img6.jpg', name: 'Japan Marine (Singapore) Pte Ltd, Singapore Association of Shipsuppliers and Services' },
 ];
 
 type Contact = { label: string; value: string; href: string };
@@ -85,13 +86,23 @@ export const offices: Office[] = [
 ];
 
 export const bankers = [
-  { entity: 'Japan Marine (S) Pte Ltd — Singapore', bank: 'Standard Chartered Bank', branch: 'Battery Road Branch, Singapore', logo: '/images/2023/05/standard-bank.jpg' },
-  { entity: 'Japan Marine (S) Pte Ltd — Singapore', bank: 'OCBC Bank', branch: 'Bedok Branch, Singapore', logo: '/images/2023/10/ocbcLogoImg.jpg' },
-  { entity: 'J M Solutions Pte Ltd — Singapore', bank: 'DBS Bank Ltd', branch: 'MBFC Branch, Singapore', logo: '/images/2026/03/dbs-logo-1.jpg' },
-  { entity: 'J.M. Solutions FZE — UAE', bank: 'National Bank of Fujairah', branch: 'Dubai Branch, UAE', logo: '/images/2026/03/nbf-logo.jpg' },
-  { entity: 'J.M. Solutions FZE — UAE', bank: 'Emirates NBD Bank', branch: 'Deira Branch, UAE', logo: '/images/2023/05/emirates-logo.jpg' },
-  { entity: 'Japan Marine Solutions KK — Japan', bank: 'Resona Bank', branch: 'Tokyo, Japan', logo: '/images/2023/05/resona-bank-logo.jpg' },
-  { entity: 'Japan Marine Spares Pvt Ltd — India', bank: 'IndusInd Bank', branch: 'Nungambakkam Branch, Chennai, India', logo: '/images/2023/05/indusland-logo-1.jpg' },
+  { country: 'Japan', banks: [
+    { entity: 'Japan Marine Solutions KK — Japan', bank: 'Sumitomo Mitsui Banking Corp.', branch: 'Tokyo, Japan', logo: '/images/banks/smbc.webp' },
+    { entity: 'Japan Marine Solutions KK — Japan', bank: 'Resona Bank', branch: 'Tokyo, Japan', logo: '/images/2023/05/resona-bank-logo.jpg' },
+  ] },
+  { country: 'Singapore', banks: [
+    { entity: 'Japan Marine (S) Pte Ltd — Singapore', bank: 'Standard Chartered Bank', branch: 'Battery Road Branch, Singapore', logo: '/images/2023/05/standard-bank.jpg' },
+    { entity: 'J M Solutions Pte Ltd — Singapore', bank: 'DBS Bank Ltd', branch: 'MBFC Branch, Singapore', logo: '/images/2026/03/dbs-logo-1.jpg' },
+  ] },
+  { country: 'India', banks: [
+    { entity: 'Japan Marine Spares Pvt Ltd — India', bank: 'IndusInd Bank', branch: 'Nungambakkam Branch, Chennai, India', logo: '/images/2023/05/indusland-logo-1.jpg' },
+    { entity: 'Japan Marine Spares Pvt Ltd — India', bank: 'ICICI Bank', branch: 'India', logo: '/images/banks/icici.webp' },
+  ] },
+  { country: 'UAE', banks: [
+    { entity: 'J.M. Solutions FZE — UAE', bank: 'National Bank of Fujairah', branch: 'Dubai Branch, UAE', logo: '/images/2026/03/nbf-logo.jpg' },
+    { entity: 'J.M. Solutions FZE — UAE', bank: 'Mashreq Bank', branch: 'UAE', logo: '/images/banks/mashreq.webp' },
+    { entity: 'J.M. Solutions FZE — UAE', bank: 'Rakbank', branch: 'UAE', logo: '/images/banks/rakbank.webp' },
+  ] },
 ];
 
 export const maemRange = ['Separators', 'Low pressure oil pumps & centrifugal water pumps', 'Fresh water generators', 'Self-cleaning filters', 'UV sterilizers', 'Rehardening filters', 'Steam/oil heat exchangers', 'Tank cleaners', 'Compressors (coming soon)'];

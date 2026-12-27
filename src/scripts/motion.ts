@@ -1,23 +1,10 @@
-// On every page: smooth scrolling, the header and phone menu, and a few effects tied to scrolling.
-// Nothing runs on a timer, everything respects "reduced motion", and all content is visible without JavaScript.
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// On every page: smooth scrolling, the header and the phone menu.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
-
-/* ---------- smooth scroll ---------- */
-let lenis: Lenis | null = null;
-if (!reduce) {
-  lenis = new Lenis({ lerp: 0.12, anchors: true, stopInertiaOnNavigate: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis!.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
+const lenis = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({ autoRaf: true, lerp: 0.12, anchors: true, stopInertiaOnNavigate: true });
 
 /* ---------- header: always on screen; clear over the opening photo, white after it ---------- */
 const header = document.querySelector<HTMLElement>('.site-header')!;
@@ -38,19 +25,3 @@ burger.addEventListener('click', () => setMenu(!root.classList.contains('open'))
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('open')) { setMenu(false); burger.focus(); } });
 addEventListener('pageshow', (e) => { if (e.persisted) setMenu(false); }); // Back brings the page back as it was left
 matchMedia('(min-width: 961px)').addEventListener('change', () => setMenu(false));
-
-/* ---------- numbers count up once, when they come into view ---------- */
-function countUp(el: HTMLElement) {
-  const m = el.textContent!.trim().match(/^([\d.]+)(.*)$/);
-  if (!m) return;
-  const o = { v: 0 };
-  gsap.to(o, { v: parseFloat(m[1]), duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: () => { const t = Math.round(o.v) + m[2]; if (t !== el.textContent) el.textContent = t; } });
-}
-
-if (!reduce) {
-  $$('[data-count]').forEach(countUp);
-  if (document.querySelector('.banner .bgimg')) gsap.to('.banner .bgimg', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.banner', start: 'top top', end: 'bottom top', scrub: true } });
-  // fonts and images change the layout after the first paint; measure again so effects start at the right place
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  addEventListener('load', () => ScrollTrigger.refresh());
-}

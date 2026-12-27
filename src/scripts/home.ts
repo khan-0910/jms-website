@@ -43,7 +43,6 @@ if (!reduce) new IntersectionObserver((e, o) => {
 }, { rootMargin: '900px' }).observe(sea);
 
 if (!reduce) document.fonts.ready.then(() => {
-  gsap.to('.hero > img', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.matchMedia().add('(min-width: 961px)', () => {
     // where the middle of the "I" in "Innovat(i)on" sits, as a share of the word's width
     const word = $('.cover b'), r = document.createRange();
@@ -52,15 +51,14 @@ if (!reduce) document.fonts.ready.then(() => {
     gsap.set(word, { transformOrigin: `${at * 100}% 50%`, force3D: false });
     gsap.set('.after .left > *, .after dl div', { opacity: 0 });
     gsap.timeline({ scrollTrigger: { trigger: '.voyage', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true } })
-      .to('.lead-in', { opacity: 0, y: -40, duration: 0.1 }, 0.03)
+      .to('.lead-in', { opacity: 0, duration: 0.1 }, 0.03)
       .to(word, { scale: 110, duration: 0.5, ease: 'expo.in', force3D: false }, 0.02)
       .to(word, { x: () => (0.5 - at) * word.offsetWidth, duration: 0.34, ease: 'sine.inOut' }, 0.04)
       .to('.cover', { autoAlpha: 0, duration: 0.02 }, 0.51)
       .to('.voyage .stage', { '--shade': 1, duration: 0.12 }, 0.5)
-      .fromTo('.after .big', { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.14, ease: 'power2.out' }, 0.54)
-      .fromTo('.after .left > :not(.big)', { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.1 }, 0.62)
-      .fromTo('.after dl div', { opacity: 0, x: 90 }, { opacity: 1, x: 0, stagger: 0.04, duration: 0.13, ease: 'power2.out' }, 0.56)
+      .fromTo('.after .big', { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.54)
+      .fromTo('.after .left > :not(.big)', { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.58)
+      .fromTo('.after dl div', { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.58)
       .to({}, { duration: 0.16 });
   });
-  gsap.fromTo('.ask > img', { xPercent: 4 }, { xPercent: -4, scale: 1.09, ease: 'none', scrollTrigger: { trigger: '.ask', start: 'top bottom', end: 'bottom top', scrub: true } });
 });

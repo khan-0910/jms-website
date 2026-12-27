@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
 import { bankers } from '../data/site';
 ---
-<Base title="Our Bankers" description="JMS Group's international banking partners in Singapore, the UAE, Japan and India.">
+<Base title="Our Bankers" description="JMS Group's international banking partners in Japan, Singapore, India and the UAE.">
   <Banner title="Our Global Banking" red="Partners" crumb="Bankers" image="fog-carrier" />
   <section class="section">
     <div class="wrap">
@@ -11,13 +11,20 @@ import { bankers } from '../data/site';
         <h2 class="sec-title">Bankers</h2>
         <p class="lead">Seamless, hassle-free transactions through an international network of partner banks.</p>
       </div>
-      <div class="offices">
-        {bankers.map((b) => (
-          <div class="office">
-            <img src={b.logo} alt={b.bank} style="height:56px;width:auto;margin-bottom:14px" loading="lazy" />
-            <h3 style="margin-top:0">{b.bank}</h3>
-            <address>{b.branch}</address>
-            <p style="font-size:.82rem;margin:.8em 0 0;color:var(--navy);font-weight:600;text-transform:uppercase;letter-spacing:.5px">{b.entity}</p>
+      <div class="bank-countries">
+        {bankers.map((c) => (
+          <div>
+            <h3>{c.country}</h3>
+            <div class="banks">
+              {c.banks.map((b) => (
+                <div class="office">
+                  <img src={b.logo} alt="" style="height:56px;width:auto;margin-bottom:14px" loading="lazy" />
+                  <h4>{b.bank}</h4>
+                  <address>{b.branch}</address>
+                  <p style="font-size:.82rem;margin:.8em 0 0;color:var(--navy);font-weight:600;text-transform:uppercase;letter-spacing:.5px">{b.entity}</p>
+                </div>
+              ))}
+            </div>
           </div>
         ))}
       </div>

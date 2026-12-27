@@ -40,7 +40,6 @@ const list = [...products].sort((a, b) => a.title.localeCompare(b.title));
     </div>
   </section>
   <script>
-    import gsap from 'gsap';
     const params = new URLSearchParams(location.search);
     const legacy: Record<string, string> = { '182': 'Japan', '183': 'Europe', '184': 'Korea', '185': 'China' };
     let country = legacy[params.get('country') || ''] || params.get('country') || '';
@@ -49,8 +48,7 @@ const list = [...products].sort((a, b) => a.title.localeCompare(b.title));
     search.value = params.get('q') || '';
     const cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
     const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const apply = (animate = true) => {
+    const apply = () => {
       const shown: HTMLElement[] = [];
       for (const c of cards) {
         const ok = (!country || c.dataset.countries!.split('|').includes(country)) && (!q || c.dataset.text!.includes(q));
@@ -59,10 +57,9 @@ const list = [...products].sort((a, b) => a.title.localeCompare(b.title));
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.country === country)));
       document.getElementById('empty')!.hidden = shown.length > 0;
       document.getElementById('count')!.textContent = `${shown.length} product line${shown.length === 1 ? '' : 's'}`;
-      if (animate && !reduce) gsap.fromTo(shown.slice(0, 12), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.03, ease: 'power3.out', overwrite: true, clearProps: 'all' });
     };
     btns.forEach((b) => b.addEventListener('click', () => { country = b.dataset.country || ''; apply(); }));
-    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); apply(false); });
-    apply(false);
+    search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); apply(); });
+    apply();
   </script>
 </Base>
