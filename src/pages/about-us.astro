@@ -8,7 +8,7 @@ import { stats, certificates } from '../data/site';
 
   <section class="section">
     <div class="wrap split">
-      <div class="img-frame"><img src="/images/2023/05/about-top-img-1.jpg" alt="JMS engineer servicing marine equipment" loading="lazy" /></div>
+      <div class="img-frame"><img src="/images/2023/05/about-top-img-1.jpg" alt="JMS engineer servicing marine equipment" sizes="(max-width: 860px) 92vw, 46vw" loading="lazy" /></div>
       <div>
         <h2 class="sec-title">Reliable international supplier</h2>
         <div class="eyebrow" style="color:var(--navy)">Of OEM spare parts</div>
@@ -21,7 +21,7 @@ import { stats, certificates } from '../data/site';
 
   <section class="stats-band">
     <div class="wrap"><div class="stats">
-      {stats.map((s) => <div class="stat"><b data-count>{s.value}</b><span>{s.label}</span></div>)}
+      {stats.map((s) => <div class="stat"><b data-count={s.value}>{s.value}</b><span>{s.label}</span></div>)}
     </div></div>
   </section>
 
@@ -44,7 +44,7 @@ import { stats, certificates } from '../data/site';
   <section class="section soft">
     <div class="wrap">
       <h2 class="sec-title">Certifications</h2>
-      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" loading="lazy" />)}</div>
+      <div class="certs" style="margin-top:28px">{certificates.map((c) => <img src={c} alt="JMS Group certificate" sizes="(max-width: 460px) 92vw, (max-width: 860px) 46vw, 260px" loading="lazy" />)}</div>
     </div>
   </section>
 </Base>

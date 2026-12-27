@@ -1,7 +1,7 @@
 ---
-// Full-width photograph in two sizes; the browser picks one. Files: public/images/photos/<name>-1280.webp and -2560.webp
+// Full-width photograph in three sizes; the browser picks one. Files: public/images/photos/<name>-1280, -1920 and -2560.webp
 interface Props { name: string; alt?: string; sizes?: string; eager?: boolean; class?: string }
 const { name, alt = '', sizes = '100vw', eager = false, class: cls } = Astro.props;
 const src = (w: number) => `/images/photos/${name}-${w}.webp`;
 ---
-<img class={cls} src={src(2560)} srcset={`${src(1280)} 1280w, ${src(2560)} 2560w`} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+<img class={cls} src={src(2560)} srcset={`${src(1280)} 1280w, ${src(1920)} 1920w, ${src(2560)} 2560w`} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />

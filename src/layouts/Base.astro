@@ -41,6 +41,8 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
   <meta name="theme-color" content="#143d75" />
   <link rel="icon" href="/images/2023/05/jmsLogo.png" />
   <link rel="preload" as="font" type="font/woff2" href={bebas} crossorigin />
+  {/* fetch a page when a visitor points at its link, so it opens at once; it does not run the page, so it is not a visit */}
+  <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/admin/*' } }] }, eagerness: 'moderate' }] })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Organization', name: 'JMS Group (Japan Marine Group)',
     url: 'https://jmsgroup.jp/', logo: 'https://jmsgroup.jp/images/2023/05/JMSGroupLogo.png', email: 'sales@jmsgroup.jp',

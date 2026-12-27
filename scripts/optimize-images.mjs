@@ -1,6 +1,6 @@
 // Astro integration. After the build it writes WebP copies of the JPG/PNG files into dist/ and points
 // <img> tags and CSS backgrounds at them. Wide photos also get smaller versions for phones (srcset).
-// Originals stay in dist/ for social previews and old links. Source files are never changed.
+// Every image also gets its width and height. Originals stay in dist/ for social previews and old links. Source files are never changed.
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,11 +17,12 @@ export default function optimizeImages() {
       'astro:build:done': async ({ dir, logger }) => {
         const root = fileURLToPath(dir);
         const files = walk(root);
-        const map = new Map(); let before = 0; let after = 0;
+        const map = new Map(); const dims = new Map(); let before = 0; let after = 0;
         for (const f of files.filter((x) => /\.(jpe?g|png)$/i.test(x))) {
           const url = '/' + relative(root, f).split(sep).join('/');
           const src = readFileSync(f);
-          const { width } = await sharp(src).metadata();
+          const { width, height, orientation } = await sharp(src).metadata();
+          dims.set(url, orientation >= 5 ? [height, width] : [width, height]);
           const out = await sharp(src).rotate().webp({ quality: 80, alphaQuality: 90, effort: 5 }).toBuffer();
           if (out.length >= src.length) continue; // already smaller as it is
           // keep the extension in the name: a.jpg and a.png must not collide
@@ -42,9 +43,12 @@ export default function optimizeImages() {
           const t = f.endsWith('.css')
             ? s.replace(/url\((["']?)(\/[^"')]+)\1\)/g, (m, q, u) => (map.has(u) ? `url(${q}${u}.webp${q})` : m))
             : s.replace(/<img\b[^>]*>/g, (tag) => tag.replace(/\ssrc="([^"]+)"/, (m, u) => {
-                if (!map.has(u)) return m;
+                // reserve the image's space so the page does not jump as it loads, and never hold up scrolling to decode it
+                const size = dims.has(u) && !/\swidth=/.test(tag) ? ` width="${dims.get(u)[0]}" height="${dims.get(u)[1]}"` : '';
+                const extra = size + (/\sloading="lazy"/.test(tag) ? ' decoding="async"' : '');
+                if (!map.has(u)) return m + extra;
                 const set = map.get(u);
-                return ` src="${u}.webp"` + (set ? ` srcset="${set}" ${/\ssizes=/.test(tag) ? '' : ' sizes="100vw"'}` : '');
+                return ` src="${u}.webp"` + (set ? ` srcset="${set}" ${/\ssizes=/.test(tag) ? '' : ' sizes="100vw"'}` : '') + extra;
               }));
           if (t !== s) writeFileSync(f, t);
         }

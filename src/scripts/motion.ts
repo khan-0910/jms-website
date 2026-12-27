@@ -19,16 +19,10 @@ if (!reduce) {
   gsap.ticker.lagSmoothing(0);
 }
 
-/* ---------- header: clear over the opening photo, white after it, hidden while scrolling down ---------- */
+/* ---------- header: always on screen; clear over the opening photo, white after it ---------- */
 const header = document.querySelector<HTMLElement>('.site-header')!;
 const photo = document.querySelector<HTMLElement>('.hero, .banner, .post-hero');
-let last = 0;
-const onScroll = () => {
-  const y = scrollY;
-  header.classList.toggle('scrolled', y > (photo?.offsetHeight || 0) - 100);
-  header.classList.toggle('up', y > 160 && y > last + 2 && !root.classList.contains('open'));
-  if (Math.abs(y - last) > 2) last = y;
-};
+const onScroll = () => { header.classList.toggle('scrolled', scrollY > (photo?.offsetHeight || 0) - 100); };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
@@ -50,7 +44,7 @@ function countUp(el: HTMLElement) {
   const m = el.textContent!.trim().match(/^([\d.]+)(.*)$/);
   if (!m) return;
   const o = { v: 0 };
-  gsap.to(o, { v: parseFloat(m[1]), duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: () => { el.textContent = Math.round(o.v) + m[2]; } });
+  gsap.to(o, { v: parseFloat(m[1]), duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: () => { const t = Math.round(o.v) + m[2]; if (t !== el.textContent) el.textContent = t; } });
 }
 
 if (!reduce) {
