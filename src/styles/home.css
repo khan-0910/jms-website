@@ -1,7 +1,7 @@
 /* Home page only. Shared pieces (buttons, links, headings, header, footer) are in global.css. */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: var(--ink); color: #fff; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 55%; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1f4099, #0a1f4000 26%, #0a1f4000 38%, #0a1f40d9); }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1f4000 38%, #0a1f40d9); }
 .hero .wrap { position: absolute; inset: auto 0 0; z-index: 1; padding-bottom: clamp(28px, 4.4vh, 52px); }
 .hero h1 { color: #fff; font-size: clamp(3rem, min(7.2vw, 15vh), 7.8rem); line-height: .88; margin: 0; }
 .hero h1 span { display: block; }
@@ -89,13 +89,14 @@
 
 .home-insights .hi-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(28px, 3.4vw, 54px); }
 
-.ask { position: relative; min-height: min(76vh, 700px); display: flex; align-items: center; overflow: hidden; background: #17355f; color: #fff; }
-.ask > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; }
-.ask::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#0a1f40a6, #0a1f4026 42%, #0a1f4000 60%, #0a1f4080); }
-.ask .wrap { position: relative; z-index: 2; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(84px, 11vh, 130px) clamp(48px, 7vh, 80px); gap: 22vh; }
+.ask { position: relative; min-height: min(80vh, max(700px, 37vw)); overflow: hidden; background: #17355f; color: #fff; }
+/* words above, the whole ship below: its hull stays 56px clear of the bottom edge at every width */
+.ask > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% min(0px, 100% + 28.3vw - 56px); }
+.ask::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#0a1f40d9, #0a1f4000 56%); }
+.ask .wrap { position: relative; z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 28px 40px; padding-top: clamp(56px, 8vh, 92px); }
 .ask h2 { color: #fff; font-size: clamp(2.7rem, 5.4vw, 5.9rem); max-width: 16ch; }
-.ask .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; font-size: 1.1rem; }
-.ask .row p { max-width: 46ch; margin: 0; }
+.ask .row { display: grid; gap: 20px; font-size: 1.1rem; }
+.ask .row p { margin: 0; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
 
 @media (max-width: 960px) {
@@ -115,7 +116,8 @@
   .area:not(.on) button span { transform: none; }
   .area.on button { height: auto; padding-bottom: 190px; font-size: 2.6rem; }
   .area .in { left: var(--gutter); right: var(--gutter); bottom: 22px; width: auto; height: 156px; }
-  .ask .wrap { gap: 20vh; } .ask > img { object-position: 42% 0; }
+  .ask { min-height: 0; } .ask .wrap { flex-direction: column; align-items: start; padding-bottom: min(74vw, 460px); }
+  .ask > img { inset: auto 0 0; height: min(78vw, 490px); object-position: 41% 0; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); } .ask::before { display: none; }
 }
 @media (max-width: 1180px) { .places { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {

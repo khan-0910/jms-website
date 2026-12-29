@@ -58,18 +58,15 @@ a.sr-only:focus { z-index: 100; width: auto; height: auto; padding: 14px 20px; c
 .go.down svg { width: 15px; }
 .go.down:hover svg { transform: translateY(7px); }
 
-/* header */
-.site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background .3s, color .3s; }
+/* header: white on every page, so nothing shows through behind the logo */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 .site-header .wrap { display: flex; align-items: center; gap: 36px; height: 92px; }
 .site-header .logo { flex: none; }
 .site-header .logo img { width: auto; height: 58px; }
-.site-header .lg-color { display: none; }
+.site-header .lg-white { display: none; } /* shown on the dark phone menu */
 .site-header nav { display: flex; gap: clamp(16px, 2.2vw, 32px); margin-left: auto; font-size: 15px; font-weight: 500; }
 .site-header nav a { color: inherit; text-decoration: none; white-space: nowrap; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 0 1.5px no-repeat; transition: background-size .35s var(--ease); }
 .site-header nav a:hover, .site-header nav a[aria-current] { background-size: 100% 1.5px; }
-.site-header.scrolled { background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line); }
-.scrolled .lg-color { display: block; }
-.scrolled .lg-white { display: none; }
 .burger { display: none; width: 48px; height: 48px; margin: 0 -10px 0 auto; border: 0; background: none; color: inherit; cursor: pointer; }
 .burger i { display: block; width: 26px; height: 2px; margin: 7px auto; background: currentColor; transition: transform .3s var(--ease); }
 .open .burger i:first-child { transform: translateY(4.5px) rotate(45deg); }
@@ -98,7 +95,7 @@ a.sr-only:focus { z-index: 100; width: auto; height: auto; padding: 14px 20px; c
 /* inner page banner */
 .banner, .post-hero { position: relative; display: flex; align-items: end; min-height: min(54vh, 540px); padding: 130px 0 clamp(28px, 4.4vh, 52px); overflow: hidden; background: var(--ink); color: #fff; }
 .banner .bgimg, .post-hero .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.banner::after, .post-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1f4099, #0a1f4026 34%, #0a1f4033 50%, #0a1f40e0); }
+.banner::after, .post-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1f4026, #0a1f4033 50%, #0a1f40e0); }
 .banner .wrap, .post-hero .wrap { position: relative; z-index: 1; }
 .banner h1 { color: #fff; font-size: clamp(2.8rem, 5.6vw, 6rem); line-height: .9; max-width: 20ch; }
 .crumbs { display: flex; gap: 10px; margin-bottom: 16px; font-size: 15px; font-weight: 500; }
@@ -118,7 +115,7 @@ a.sr-only:focus { z-index: 100; width: auto; height: auto; padding: 14px 20px; c
 .side + .side { border-left: 1px solid #ffffff40; }
 .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .side:last-child img { object-position: 72% 50%; }
-.side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1f4099, #0a1f4059 34%, #0a1f40e6 80%); transition: opacity .3s; }
+.side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1f4040, #0a1f4059 34%, #0a1f40e6 80%); transition: opacity .3s; }
 .side:hover::after { opacity: .8; }
 .side .in { position: relative; z-index: 1; padding: 110px var(--gutter) clamp(32px, 5vh, 64px); }
 .side h2 { color: #fff; font-size: clamp(2.8rem, 5.6vw, 6rem); }
