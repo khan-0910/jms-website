@@ -22,6 +22,19 @@ areas.forEach((a) => {
   a.addEventListener('pointerenter', () => { if (hover.matches) openArea(a); });
 });
 
+/* The belt of client logos: a second copy follows the first, so it never ends. It runs only while it is near the screen. */
+const belt = $('.belt');
+if (!reduce) {
+  const copy = belt.firstElementChild!.cloneNode(true) as HTMLElement;
+  copy.setAttribute('aria-hidden', 'true');
+  belt.append(copy);
+  belt.classList.add('moves');
+  new IntersectionObserver(([e]) => {
+    belt.classList.toggle('run', e.isIntersecting);
+    if (e.isIntersecting) belt.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); // logos off to the side would otherwise slide in blank
+  }, { rootMargin: '600px' }).observe(belt);
+}
+
 /* The ship clip. A still shows first; the clip fades in only once it is really playing, so it is never blank.
    Vimeo's own choice stays at 720p on laptops, so ask for 1080p, the largest there is; phones keep the lighter automatic choice. */
 const sea = $('.sea'), hold = $<HTMLButtonElement>('.hold');

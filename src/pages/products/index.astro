@@ -1,0 +1,30 @@
+---
+// The Products tab: two halves, one to the equipment list and one to the services.
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import products from '../../data/products.json';
+const kinds = products.length - 1; // "Winches" is listed twice
+const sides = [
+  { title: 'Products', photo: 'engine-green', href: '/products/equipment/', go: 'See our products',
+    text: `${kinds} kinds of marine equipment and spare parts, from Japanese, Korean, Chinese and European makers.` },
+  { title: 'Services', photo: 'propeller-hand', href: '/products/services/', go: 'See our services',
+    text: 'Repairs, surveys and servicing for your ship, from riding squads on board to underwater work by class-approved divers.' },
+];
+---
+<Base title="Products and Services" description="Marine equipment and spare parts from Japanese, Korean, Chinese and European makers, and ship repair, survey and servicing from JMS Group.">
+  {/* old links to a filtered product list */}
+  <script is:inline>if (/[?&](q|country)=/.test(location.search)) location.replace('equipment/' + location.search);</script>
+  <h1 class="sr-only">Products and services</h1>
+  <section class="sides">
+    {sides.map((s) => (
+      <a class="side" href={s.href}>
+        <Photo name={s.photo} sizes="(max-width: 960px) 100vw, 50vw" eager />
+        <div class="in">
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <span class="go">{s.go} <svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h24M18 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" /></svg></span>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>

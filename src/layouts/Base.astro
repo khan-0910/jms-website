@@ -9,7 +9,7 @@ import '../styles/global.css';
 import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 import { policyLive } from '../data/policy';
 import CookieChoice from '../components/CookieChoice.astro';
-import { nav } from '../data/site';
+import { nav, offices } from '../data/site';
 import products from '../data/products.json';
 interface Props { title: string; description: string; path?: string; image?: string }
 const { title, description, path = Astro.url.pathname, image = new URL('/images/2023/09/JmbBanImgOne.jpg', Astro.site).href } = Astro.props;
@@ -68,7 +68,10 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
         <img class="lg-color" src="/images/2023/05/JMSGroupLogo.png" alt="" width="500" height="364" />
       </a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-      <nav id="menu" aria-label="Main">{nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
+      <nav id="menu" aria-label="Main">{nav.map((n) => {
+        const link = <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>;
+        return n.sub ? <div class="has-sub">{link}<div class="sub">{n.sub.map((s) => <a href={s.href} aria-current={isCurrent(s.href) ? 'page' : undefined}>{s.label}</a>)}</div></div> : link;
+      })}</nav>
     </div>
   </header>
 
@@ -93,12 +96,12 @@ const titleCase = (t: string) => t.toLowerCase().replace(/\b\w/g, (c) => c.toUpp
         </div>
         <div>
           <h2>Pages</h2>
-          <ul class="foot-pages">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <ul class="foot-pages">{nav.flatMap((n) => n.sub || [n]).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
         </div>
       </div>
       <h2>Equipment</h2>
       <ul class="foot-products">{footProducts.map((p) => <li><a href={`/product/${p.slug}/`}>{titleCase(p.title)}</a></li>)}</ul>
-      <div class="foot-end"><span>Copyright © {new Date().getFullYear()} JMS Group. All rights reserved.</span><span class="foot-links">{policyLive && <a href="/privacy-policy/">Privacy Policy</a>}{consentOn && <a href="#" data-cookie-settings>Cookie settings</a>}<a href="/our-locations/">Offices in 15 locations</a></span></div>
+      <div class="foot-end"><span>Copyright © {new Date().getFullYear()} JMS Group. All rights reserved.</span><span class="foot-links">{policyLive && <a href="/privacy-policy/">Privacy Policy</a>}{consentOn && <a href="#" data-cookie-settings>Cookie settings</a>}<a href="/our-locations/">Offices in {offices.length} locations</a></span></div>
     </div>
   </footer>
   {consentOn && <CookieChoice />}

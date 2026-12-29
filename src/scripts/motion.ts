@@ -8,7 +8,7 @@ const lenis = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : ne
 
 /* ---------- header: always on screen; clear over the opening photo, white after it ---------- */
 const header = document.querySelector<HTMLElement>('.site-header')!;
-const photo = document.querySelector<HTMLElement>('.hero, .banner, .post-hero');
+const photo = document.querySelector<HTMLElement>('.hero, .banner, .post-hero, .sides');
 const onScroll = () => { header.classList.toggle('scrolled', scrollY > (photo?.offsetHeight || 0) - 100); };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();

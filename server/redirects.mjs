@@ -3,14 +3,14 @@ const exact = {
   '/sitemap_index.xml': '/sitemap-index.xml',
   '/sitemap.xml': '/sitemap-index.xml',
   '/feed': '/insights/rss.xml',
-  '/shop': '/products/',
+  '/shop': '/products/equipment/',
   '/product/shaft-generator': '/product/auxiliary-engine-shaft-generator/',
   '/sample-page': '/',
   '/demohome': '/',
   '/home-script': '/',
 };
 const prefixes = [
-  ['/product-category/', '/products/'],
+  ['/product-category/', '/products/equipment/'],
   ['/popup/', '/enquire/'],
   ['/slick-slides/', '/about-us/'],
   ['/slide-group/', '/about-us/'],

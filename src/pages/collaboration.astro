@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Banner from '../components/Banner.astro';
-import { maemRange, repairServices } from '../data/site';
+import { maemRange } from '../data/site';
 ---
 <Base title="Collaboration" description="JMS Group is a distributor for MAEM, supplying alternative marine spare parts with local support.">
   <Banner title="Partnering with" red="MAEM" crumb="Collaboration" image="red-hull" />
@@ -16,14 +16,6 @@ import { maemRange, repairServices } from '../data/site';
         <ul class="pill-list">{maemRange.map((m) => <li>{m}</li>)}</ul>
       </div>
       <div class="img-frame"><img src="/images/2026/03/co-intro-img.png" alt="MAEM products" loading="lazy" /></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2 class="sec-title">Services</h2>
-      <ul class="check-list" style="margin-top:28px">{repairServices.map((s) => <li>{s}</li>)}</ul>
-      <div style="margin-top:32px"><a class="btn red" href="/enquire/?product=Ship%20repair">Ask about repairs</a></div>
     </div>
   </section>
 </Base>

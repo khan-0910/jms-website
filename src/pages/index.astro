@@ -16,15 +16,13 @@ const areas = [
 const promises = [
   { kicker: 'In the domain of services', title: 'Our network is seamless', photo: 'port-top', link: ['/about-us/', 'Dive in'],
     text: "By docking both the marine and industrial industries, we deliver top-tier maritime spares to customers worldwide. Partnered with leading experts, we are the one-stop shop for customers' purchase needs for Japan, Korea, China and European spare parts." },
-  { kicker: 'In the realm of products', title: 'Ethical practice is our way of life', photo: 'engine-green', link: ['/products/', 'Products'],
+  { kicker: 'In the realm of products', title: 'Ethical practice is our way of life', photo: 'engine-green', link: ['/products/equipment/', 'Products'],
     text: 'Being the epitome of reliability: a dependable supply chain network, hassle-free transactions with partnered banks, choice of port delivery, and expert installations and services offer matchless performance and endurance on the waves.' },
 ];
 const kinds = products.length - 1; // "Winches" is listed twice
 const flags = [['Japan', 'japan'], ['Korea', 'korea'], ['China', 'china'], ['Europe', 'europe']];
 const numbers = [['25', '+', 'years in the marine industry'], ['100K', '', 'parts and equipment'], ['600', '+', 'happy customers'], ['7K', '', 'ships served']];
-const shown = [11, 12, 17, 25, 27, 30, 36, 38, 40, 50, 52, 53, 61, 66, 70, 86, 65, 68];
-const all = raw.trim().split('\n').map((l) => l.split('|').map((x) => x.trim()));
-const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.jpg`))!);
+const logos = raw.trim().split('\n').map((l) => l.split('|').map((x) => x.trim()));
 ---
 <Base title="Home" description="JMS Group supplies OEM marine spare parts and ship equipment from Japanese, Korean, Chinese and European manufacturers, with offices across Asia, the Middle East and Europe.">
   <section class="hero">
@@ -32,7 +30,6 @@ const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.
     <div class="wrap">
       <h1><span>Spares for every</span> <span>equipment of your ship</span></h1>
       <div class="hero-row">
-        <p>OEM parts and ship equipment from Japanese, Korean, Chinese and European makers. ISO 9001:2015 certified, with over 25 years in the marine industry.</p>
         <a class="go down" href="#sea">Take a look around <svg viewBox="0 0 14 26" aria-hidden="true"><path d="M7 0v24M1 18l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg></a>
       </div>
     </div>
@@ -61,8 +58,8 @@ const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.
     <div class="wrap areas-head">
       <h2 id="kit-title">Equipment for<br />every deck</h2>
       <div class="areas-side">
-        <ul class="flags" aria-label="Equipment by country of make">{flags.map(([name, f]) => <li><a href={`/products/?country=${name}`}><img src={`/theme/${f}-flag-icon.png`} alt="" loading="lazy" />{name}</a></li>)}</ul>
-        <a class="ul" href="/products/">See all {kinds} kinds of equipment</a>
+        <ul class="flags" aria-label="Equipment by country of make">{flags.map(([name, f]) => <li><a href={`/products/equipment/?country=${name}`}><img src={`/theme/${f}-flag-icon.png`} alt="" loading="lazy" />{name}</a></li>)}</ul>
+        <a class="ul" href="/products/equipment/">See all {kinds} kinds of equipment</a>
       </div>
     </div>
     <div class="areas">
@@ -77,10 +74,7 @@ const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.
   </section>
 
   <section class="world"><div class="wrap">
-    <div class="world-head">
-      <h2>Offices in {officeClocks.length} locations</h2>
-      <p>Call the office nearest your port, from Tokyo to Aberdeen. Times shown are local.</p>
-    </div>
+    <h2>Offices in {officeClocks.length} locations</h2>
     <div class="places">
       {officeClocks.map((o) => <a class="place" href={`tel:${o.phone.replace(/ /g, '')}`}><span><b>{o.country}</b><time data-z={o.zone}></time></span><span><span>{o.city}</span><span>{o.phone}</span></span></a>)}
     </div>
@@ -100,10 +94,11 @@ const logos = shown.map((n) => all.find(([src]) => src.endsWith(`brand-logo${n}.
     ))}
   </section>
 
-  <section class="clients wrap">
-    <h2>Trusted by shipowners<br />and managers</h2>
-    <div class="logos">{logos.map(([src, name]) => <img src={src} alt={name} width="184" height="116" loading="lazy" />)}</div>
-    <a class="ul" href="/clients/">See all our clients</a>
+  <section class="clients">
+    <div class="wrap"><h2>Trusted by shipowners<br />and managers</h2></div>
+    {/* a moving belt; src/scripts/home.ts starts it, and without it the row can be scrolled by hand */}
+    <div class="belt"><ul>{logos.map(([src, name]) => <li><img src={src} alt={name} width="184" height="116" loading="lazy" /></li>)}</ul></div>
+    <div class="wrap"><a class="ul" href="/clients/">Meet our customers</a></div>
   </section>
 
   {/* newest articles, added by server/insights.mjs; the whole block is dropped while there are none */}

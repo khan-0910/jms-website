@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import { repairServices } from '../../data/site';
+---
+<Base title="Services" description="Ship repair and marine services from JMS Group: riding squads, engine and turbocharger repairs, hydraulics, certification, surveys and underwater repairs.">
+  <Banner title="Our Marine" red="Services" crumb="Services" image="propeller-hand" />
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">Services</h2>
+      <ul class="check-list" style="margin-top:28px">{repairServices.map((s) => <li>{s}</li>)}</ul>
+      <div style="margin-top:32px"><a class="btn red" href="/enquire/?product=Ship%20repair">Ask about repairs</a></div>
+    </div>
+  </section>
+</Base>

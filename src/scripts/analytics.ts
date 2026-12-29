@@ -61,7 +61,7 @@ let viewed = false;
 function serviceView() {
   if (viewed) return;
   const product = path.match(/^\/product\/([^/]+)/)?.[1];
-  const service = product || (path.startsWith('/collaboration') ? 'ship-repair' : '');
+  const service = product || (path.startsWith('/products/services') ? 'ship-repair' : '');
   if (!service) return;
   viewed = true;
   track('service_view', { service_name: service, service_type: product ? 'product' : 'service' });

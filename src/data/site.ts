@@ -3,7 +3,7 @@
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about-us/' },
-  { label: 'Products', href: '/products/' },
+  { label: 'Products', href: '/products/', sub: [{ label: 'Products', href: '/products/equipment/' }, { label: 'Services', href: '/products/services/' }] },
   { label: 'Clients', href: '/clients/' },
   { label: 'Collaboration', href: '/collaboration/' },
   { label: 'Our Bankers', href: '/bankers/' },
@@ -77,12 +77,6 @@ export const offices: Office[] = [
     { label: 'Mobile', value: '+63-969-481-9583', ...tel('+639694819583') }, mail('jms-philippines@jmsgroup.jp')] }] },
   { country: 'Indonesia', entities: [{ name: 'Japan Marine (JMS Group)', address: ['Jl. Baloi Garden 1 Blok F No.2, Batu Selicin', 'Lubuk Baja, Batam City, Riau Islands 29444'], contacts: [
     { label: 'Mobile', value: '+62-821-7185-2667', ...tel('+6282171852667') }, mail('jms-indonesia@jmsgroup.jp')] }] },
-  { country: 'Norway', entities: [{ name: 'Japan Marine (JMS Group)', address: ['Fridtjof Nansens gate', '1532 Moss, Norway'], contacts: [
-    { label: 'Tel', value: '+47-923-44969', ...tel('+4792344969') }, mail('jms-eu@jmsgroup.jp')] }] },
-  { country: 'Poland', entities: [{ name: 'Japan Marine (JMS Group)', address: ['Lisciasta 74D/9', '91-357 Łódź, Poland'], contacts: [
-    { label: 'Mobile', value: '+48-664-057-128', ...tel('+48664057128') }, mail('jms-poland@jmsgroup.jp')] }] },
-  { country: 'United Kingdom', entities: [{ name: 'Japan Marine (JMS Group)', address: ['5 Beech Manor, Aberdeen', 'Scotland, United Kingdom'], contacts: [
-    { label: 'Mobile', value: '+44-7459-068595', ...tel('+447459068595') }, mail('jms-eu@jmsgroup.jp')] }] },
 ];
 
 export const bankers = [
@@ -122,7 +116,4 @@ export const officeClocks = [
   { country: 'Türkiye', city: 'Istanbul', phone: '+90 549 236 2928', zone: 'Europe/Istanbul' },
   { country: 'Philippines', city: 'Makati', phone: '+63 969 481 9583', zone: 'Asia/Manila' },
   { country: 'Indonesia', city: 'Batam', phone: '+62 821 7185 2667', zone: 'Asia/Jakarta' },
-  { country: 'Norway', city: 'Moss', phone: '+47 923 44969', zone: 'Europe/Oslo' },
-  { country: 'Poland', city: 'Łódź', phone: '+48 664 057 128', zone: 'Europe/Warsaw' },
-  { country: 'United Kingdom', city: 'Aberdeen', phone: '+44 7459 068595', zone: 'Europe/London' },
 ];

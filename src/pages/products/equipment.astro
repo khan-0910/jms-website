@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import Banner from '../components/Banner.astro';
-import products from '../data/products.json';
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import products from '../../data/products.json';
 const img = (u: string) => u.replace('https://jmsgroup.jp/wp-content/uploads', '/images');
 const countries: [string, string][] = [['Japan', 'japan'], ['Korea', 'korea'], ['China', 'china'], ['Europe', 'europe']];
 const list = [...products].sort((a, b) => a.title.localeCompare(b.title));
