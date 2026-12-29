@@ -87,8 +87,8 @@ export const offices: Office[] = [
 
 export const bankers = [
   { country: 'Japan', banks: [
-    { entity: 'Japan Marine Solutions KK — Japan', bank: 'Sumitomo Mitsui Banking Corp.', branch: 'Tokyo, Japan', logo: '/images/banks/smbc.webp' },
-    { entity: 'Japan Marine Solutions KK — Japan', bank: 'Resona Bank', branch: 'Tokyo, Japan', logo: '/images/2023/05/resona-bank-logo.jpg' },
+    { entity: 'Japan Marine Solutions KK — Japan', bank: 'Sumitomo Mitsui Banking Corp.', branch: 'Tokyo Branch, Japan', logo: '/images/banks/smbc.webp' },
+    { entity: 'Japan Marine Solutions KK — Japan', bank: 'Resona Bank', branch: 'Tokyo Branch, Japan', logo: '/images/2023/05/resona-bank-logo.jpg' },
   ] },
   { country: 'Singapore', banks: [
     { entity: 'Japan Marine (S) Pte Ltd — Singapore', bank: 'Standard Chartered Bank', branch: 'Battery Road Branch, Singapore', logo: '/images/2023/05/standard-bank.jpg' },
@@ -96,12 +96,11 @@ export const bankers = [
   ] },
   { country: 'India', banks: [
     { entity: 'Japan Marine Spares Pvt Ltd — India', bank: 'IndusInd Bank', branch: 'Nungambakkam Branch, Chennai, India', logo: '/images/2023/05/indusland-logo-1.jpg' },
-    { entity: 'Japan Marine Spares Pvt Ltd — India', bank: 'ICICI Bank', branch: 'India', logo: '/images/banks/icici.webp' },
+    { entity: 'Japan Marine Spares Pvt Ltd — India', bank: 'ICICI Bank', branch: 'Nungambakkam Branch, Chennai, India', logo: '/images/banks/icici.webp' },
   ] },
   { country: 'UAE', banks: [
     { entity: 'J.M. Solutions FZE — UAE', bank: 'National Bank of Fujairah', branch: 'Dubai Branch, UAE', logo: '/images/2026/03/nbf-logo.jpg' },
-    { entity: 'J.M. Solutions FZE — UAE', bank: 'Mashreq Bank', branch: 'UAE', logo: '/images/banks/mashreq.webp' },
-    { entity: 'J.M. Solutions FZE — UAE', bank: 'Rakbank', branch: 'UAE', logo: '/images/banks/rakbank.webp' },
+    { entity: 'J.M. Solutions FZE — UAE', bank: 'Rakbank', branch: 'Dubai Branch, UAE', logo: '/images/banks/rakbank.webp' },
   ] },
 ];
 
