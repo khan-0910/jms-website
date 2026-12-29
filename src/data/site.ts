@@ -75,8 +75,6 @@ export const offices: Office[] = [
       { label: 'Tel', value: '+90-216-392-0082', ...tel('+902163920082') }, mail('sales@mythmar.com')] }] },
   { country: 'Philippines', entities: [{ name: 'Japan Marine (JMS Group)', address: ['Makati City, Philippines'], contacts: [
     { label: 'Mobile', value: '+63-969-481-9583', ...tel('+639694819583') }, mail('jms-philippines@jmsgroup.jp')] }] },
-  { country: 'Indonesia', entities: [{ name: 'Japan Marine (JMS Group)', address: ['Jl. Baloi Garden 1 Blok F No.2, Batu Selicin', 'Lubuk Baja, Batam City, Riau Islands 29444'], contacts: [
-    { label: 'Mobile', value: '+62-821-7185-2667', ...tel('+6282171852667') }, mail('jms-indonesia@jmsgroup.jp')] }] },
 ];
 
 export const bankers = [
@@ -115,5 +113,4 @@ export const officeClocks = [
   { country: 'Greece', city: 'Athens', phone: '+30 21 0581 9454', zone: 'Europe/Athens' },
   { country: 'Türkiye', city: 'Istanbul', phone: '+90 549 236 2928', zone: 'Europe/Istanbul' },
   { country: 'Philippines', city: 'Makati', phone: '+63 969 481 9583', zone: 'Asia/Manila' },
-  { country: 'Indonesia', city: 'Batam', phone: '+62 821 7185 2667', zone: 'Asia/Jakarta' },
 ];
